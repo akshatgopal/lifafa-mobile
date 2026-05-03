@@ -11,7 +11,7 @@
   },
   "jest": {
     "preset": "jest-expo",
-    "setupFilesAfterFramework": [
+    "setupFilesAfterEnv": [
       "@testing-library/react-native/extend-expect"
     ],
     "transformIgnorePatterns": [
