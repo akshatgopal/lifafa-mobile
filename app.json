@@ -6,6 +6,7 @@
     "orientation": "portrait",
     "icon": "./assets/images/lifafa-logo.png",
     "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
     "splash": {
       "backgroundColor": "#4A52D8"
     },
