@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, Image, StyleSheet, Alert } from 'react-native';
+import { View, Text, Image, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -63,11 +63,8 @@ export default function LoginScreen() {
 
           <View style={styles.headlineBlock}>
             <Text style={styles.headline}>Log every</Text>
-            <View style={styles.cyclingRow}>
-              <CyclingWord />
-              <Text style={styles.headline}> lifafa</Text>
-            </View>
-            <Text style={styles.headline}>in seconds.</Text>
+            <CyclingWord />
+            <Text style={styles.headline}>lifafa in seconds.</Text>
           </View>
 
           <Text style={styles.sub}>
@@ -82,10 +79,10 @@ export default function LoginScreen() {
             onPress={() => router.push('/(auth)/phone')}
           />
           <PillButton
-            label="Sign in with Google"
+            label="Sign In"
             variant="ghost"
-            onPress={() => Alert.alert('Coming Soon', 'Google sign-in coming soon.')}
-            style={styles.googleBtn}
+            onPress={() => router.push('/(auth)/credentials')}
+            style={styles.secondaryBtn}
           />
           <Text style={styles.terms}>
             By continuing, you agree to our Terms &amp; Privacy Policy
@@ -98,7 +95,7 @@ export default function LoginScreen() {
 
 const styles = StyleSheet.create({
   heroContainer: {
-    height: '58%',
+    flex: 1.4,
     overflow: 'hidden',
     zIndex: 2,
     position: 'relative',
@@ -164,10 +161,6 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
   },
   headlineBlock: { gap: 0 },
-  cyclingRow: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-  },
   headline: {
     fontFamily: FONTS.heading,
     fontSize: 26,
@@ -187,7 +180,7 @@ const styles = StyleSheet.create({
     gap: 10,
     zIndex: 2,
   },
-  googleBtn: { height: 50 },
+  secondaryBtn: { height: 50 },
   terms: {
     textAlign: 'center',
     fontFamily: FONTS.body,

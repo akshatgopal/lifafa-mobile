@@ -7,6 +7,7 @@ export interface UseAuthReturn {
   loading: boolean;
   signInWithPhone: (phone: string) => Promise<void>;
   verifyOtp: (phone: string, token: string) => Promise<void>;
+  signInWithPassword: (email: string, password: string) => Promise<void>;
 }
 
 export function useAuth(): UseAuthReturn {
@@ -38,5 +39,10 @@ export function useAuth(): UseAuthReturn {
     if (error) throw error;
   };
 
-  return { session, loading, signInWithPhone, verifyOtp };
+  const signInWithPassword = async (email: string, password: string): Promise<void> => {
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+  };
+
+  return { session, loading, signInWithPhone, verifyOtp, signInWithPassword };
 }
