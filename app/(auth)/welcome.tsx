@@ -38,10 +38,14 @@ export default function WelcomeScreen() {
       ]).start();
     }, 400);
 
-    // Future: navigate to /(app)/weddings after ~1.4s
+    const t3 = setTimeout(() => {
+      router.replace('/(tabs)' as never);
+    }, 1400);
+
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
+      clearTimeout(t3);
     };
   }, [router, rippleScale, rippleOpacity, checkOffset, checkOpacity, textOpacity, textTranslY]);
 

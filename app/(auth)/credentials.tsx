@@ -70,13 +70,13 @@ export default function CredentialsScreen() {
           ]}
         >
           <View style={styles.logoBlock}>
-            <View style={styles.logoWrapper}>
+            {/* <View style={styles.logoWrapper}>
               <Image
                 source={require('../../assets/images/lifafa-logo.png')}
                 style={styles.logo}
                 resizeMode="cover"
               />
-            </View>
+            </View> */}
             <Text style={styles.heading}>Sign in to{'\n'}your account</Text>
             <Text style={styles.sub}>
               Enter your email and password to continue.
