@@ -50,6 +50,7 @@ export default function NewWeddingScreen() {
 
       <TouchableOpacity
         onPress={() => router.back()}
+        activeOpacity={0.7}
         style={[styles.backBtn, { top: insets.top + 16 }]}
         hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
       >
@@ -135,6 +136,7 @@ const styles = StyleSheet.create({
     color: TOKENS.obsidian,
     fontSize: 22,
     lineHeight: 28,
+    marginTop: -3,
   },
   content: {
     flex: 1,

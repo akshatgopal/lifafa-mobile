@@ -37,13 +37,8 @@ export default function MunshiTab() {
   const { messages, sending, send, retry } = useChat(id);
   const scrollRef = useRef<ScrollView>(null);
 
-  const tabBarTotal =
-    Math.max(insets.bottom, 8) + CHAT_INPUT_GAP_ABOVE_TAB_BAR;
-  console.log('tabBarTotal', tabBarTotal, { insets, topBarHeight });
-  // Dock sits flush against the tab bar (bottom = tabBarTotal) so the eggshell
-  // strip extends without gap. The padding inside controls visual breathing.
-  const inputBottomOffset = tabBarTotal;
-  const scrollBottomPadding = inputBottomOffset + CHAT_INPUT_HEIGHT + 28;
+  const inputBottomOffset = Math.max(insets.bottom, 8) + WEDDING_TAB_BAR_HEIGHT;
+  const scrollBottomPadding = inputBottomOffset + CHAT_INPUT_HEIGHT + 16;
 
   const showSuggestions = messages.length === 0 && !sending;
 
@@ -99,15 +94,7 @@ export default function MunshiTab() {
           {sending ? <TypingDots /> : null}
         </ScrollView>
 
-        <View
-          style={[
-            styles.inputDock,
-            {
-              bottom: inputBottomOffset,
-              paddingHorizontal: 16,
-            },
-          ]}
-        >
+        <View style={[styles.inputDock, { bottom: inputBottomOffset }]}>
           <ChatInput onSend={send} disabled={sending} />
         </View>
       </KeyboardAvoidingView>
@@ -140,14 +127,14 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   inputDock: {
-    // backgroundColor: 'red', // for debugging
     position: 'absolute',
     left: 0,
     right: 0,
     backgroundColor: TOKENS.eggshell,
     borderTopWidth: 1,
     borderTopColor: TOKENS.chalk,
-    paddingTop: 12,
-    paddingBottom: 14,
+    paddingTop: 10,
+    paddingBottom: 10,
+    paddingHorizontal: 16,
   },
 });
