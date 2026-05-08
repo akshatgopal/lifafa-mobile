@@ -21,7 +21,7 @@ export function GradientScreen({
   colors,
   locations,
   children,
-  grainOpacity = 0.045,
+  grainOpacity = 0.02,
   style,
   safeArea = true,
 }: GradientScreenProps) {

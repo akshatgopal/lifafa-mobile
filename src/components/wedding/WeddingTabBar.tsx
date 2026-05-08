@@ -29,7 +29,7 @@ export function WeddingTabBar({ state, navigation }: BottomTabBarProps) {
     <View
       style={[
         styles.container,
-        { paddingBottom: Math.max(insets.bottom, 8) + WEDDING_TAB_BAR_BOTTOM_GAP },
+        { paddingBottom: Math.max(insets.bottom, 8) },
       ]}
       pointerEvents="box-none"
     >
@@ -57,7 +57,7 @@ export function WeddingTabBar({ state, navigation }: BottomTabBarProps) {
               style={styles.item}
               activeOpacity={0.7}
             >
-              <View style={[styles.iconWrap, !focused && styles.iconWrapDim]}>
+              <View style={styles.iconWrap}>
                 {renderGlyph(route.name, focused)}
               </View>
               <Text
@@ -77,7 +77,7 @@ export function WeddingTabBar({ state, navigation }: BottomTabBarProps) {
 }
 
 function renderGlyph(name: string, focused: boolean) {
-  const color = focused ? TOKENS.white : TOKENS.dim;
+  const color = focused ? TOKENS.obsidian : TOKENS.slate;
   const stroke = 1.6;
 
   if (name === 'index') {
@@ -127,24 +127,21 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    paddingHorizontal: 12,
-    paddingTop: 6,
+    backgroundColor: TOKENS.eggshell,
+    borderTopWidth: 1,
+    borderTopColor: TOKENS.chalk,
+    paddingTop: 8,
   },
   bar: {
     flexDirection: 'row',
-    backgroundColor: 'rgba(20,16,40,0.85)',
-    borderRadius: 28,
-    borderWidth: 1,
-    borderColor: TOKENS.border,
-    paddingVertical: 8,
-    paddingHorizontal: 6,
-    overflow: 'hidden',
+    paddingHorizontal: 12,
+    paddingVertical: 4,
   },
   item: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 3,
+    gap: 4,
     paddingVertical: 4,
   },
   iconWrap: {
@@ -152,18 +149,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  iconWrapDim: {
-    opacity: 0.7,
-  },
   label: {
-    fontFamily: FONTS.bodyMed,
-    fontSize: 10,
-    letterSpacing: 0.4,
+    fontFamily: FONTS.body,
+    fontSize: 11,
+    letterSpacing: 0.55,
   },
   labelActive: {
-    color: TOKENS.white,
+    color: TOKENS.obsidian,
   },
   labelDim: {
-    color: TOKENS.dim,
+    color: TOKENS.gravel,
   },
 });

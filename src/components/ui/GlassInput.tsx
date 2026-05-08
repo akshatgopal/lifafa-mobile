@@ -15,6 +15,9 @@ interface GlassInputProps extends TextInputProps {
   active?: boolean;
 }
 
+// Editorial-bare contained input. Filename retained for backwards
+// compatibility; the "glass" channel is gone — surface is white-on-eggshell
+// with a 1px Chalk border and 0px radius.
 export function GlassInput({
   prefix,
   containerStyle,
@@ -36,7 +39,7 @@ export function GlassInput({
         </View>
       ) : null}
       <TextInput
-        placeholderTextColor={TOKENS.dim}
+        placeholderTextColor={TOKENS.slate}
         style={[styles.input, style]}
         {...rest}
       />
@@ -48,25 +51,25 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     backgroundColor: TOKENS.glass,
-    borderRadius: 16,
+    borderRadius: 0,
     borderWidth: 1,
-    borderColor: TOKENS.border,
+    borderColor: TOKENS.chalk,
     overflow: 'hidden',
   },
   containerActive: {
-    borderColor: 'rgba(180,160,240,0.5)',
+    borderColor: TOKENS.obsidian,
   },
   prefixBox: {
     paddingHorizontal: 16,
     paddingVertical: 14,
     borderRightWidth: 1,
-    borderRightColor: TOKENS.border,
+    borderRightColor: TOKENS.chalk,
     justifyContent: 'center',
   },
   prefixText: {
     fontFamily: FONTS.mono,
-    fontSize: 15,
-    color: TOKENS.white,
+    fontSize: 14,
+    color: TOKENS.obsidian,
   },
   input: {
     flex: 1,
@@ -74,7 +77,7 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     fontFamily: FONTS.mono,
     fontSize: 16,
-    color: TOKENS.white,
-    letterSpacing: 0.4,
+    color: TOKENS.obsidian,
+    letterSpacing: 0,
   },
 });
