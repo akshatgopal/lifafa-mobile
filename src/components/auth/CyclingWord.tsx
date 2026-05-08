@@ -8,9 +8,6 @@ interface CyclingWordProps {
   style?: TextStyle;
 }
 
-/**
- * Animates through Hindi wedding terms (~2.2s each) with fade + translateY.
- */
 export function CyclingWord({ style }: CyclingWordProps) {
   const [idx, setIdx] = useState(0);
   const opacity = useRef(new Animated.Value(1)).current;
@@ -39,9 +36,10 @@ export function CyclingWord({ style }: CyclingWordProps) {
       style={[
         {
           fontFamily: FONTS.heading,
-          fontSize: 26,
-          letterSpacing: -0.52,
-          color: TOKENS.accentLight,
+          fontSize: 32,
+          letterSpacing: -0.64,
+          lineHeight: 38,
+          color: TOKENS.gravel,
           fontStyle: 'italic',
           opacity,
           transform: [{ translateY }],

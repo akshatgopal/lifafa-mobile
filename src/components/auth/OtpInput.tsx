@@ -8,10 +8,6 @@ interface OtpInputProps {
   onComplete: (code: string) => void;
 }
 
-/**
- * 6-digit OTP input. Auto-advances on digit entry, supports backspace navigation,
- * fires onComplete when all 6 cells filled.
- */
 export function OtpInput({ onComplete }: OtpInputProps) {
   const [digits, setDigits] = useState<string[]>(Array(OTP_LENGTH).fill(''));
   const inputs = useRef<(TextInput | null)[]>(Array(OTP_LENGTH).fill(null));
@@ -71,21 +67,20 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   box: {
-    width: 42,
-    height: 52,
-    borderRadius: 12,
+    width: 44,
+    height: 56,
     textAlign: 'center',
     fontFamily: FONTS.mono,
     fontSize: 22,
-    color: TOKENS.white,
-    borderWidth: 1.5,
+    color: TOKENS.obsidian,
+    borderWidth: 1,
+    backgroundColor: TOKENS.glass,
+    borderRadius: 0,
   },
   boxEmpty: {
-    backgroundColor: TOKENS.glass,
-    borderColor: TOKENS.border,
+    borderColor: TOKENS.chalk,
   },
   boxFilled: {
-    backgroundColor: TOKENS.glassActive,
-    borderColor: TOKENS.borderActive,
+    borderColor: TOKENS.obsidian,
   },
 });
