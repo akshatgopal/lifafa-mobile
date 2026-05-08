@@ -18,7 +18,6 @@ import { SuggestedPrompts } from '../../../src/components/munshi/SuggestedPrompt
 import { ChatInput } from '../../../src/components/munshi/ChatInput';
 import {
   WEDDING_TAB_BAR_HEIGHT,
-  WEDDING_TAB_BAR_BOTTOM_GAP,
 } from '../../../src/components/wedding/WeddingTabBar';
 import { TOKENS, FONTS } from '../../../src/constants/tokens';
 
@@ -29,7 +28,7 @@ const SUGGESTED = [
   'Any pending envelopes?',
 ];
 
-const CHAT_INPUT_GAP_ABOVE_TAB_BAR = 12;
+const CHAT_INPUT_GAP_ABOVE_TAB_BAR = 28;
 const CHAT_INPUT_HEIGHT = 56;
 
 export default function MunshiTab() {
@@ -39,7 +38,8 @@ export default function MunshiTab() {
   const scrollRef = useRef<ScrollView>(null);
 
   const tabBarTotal =
-    Math.max(insets.bottom, 8) + WEDDING_TAB_BAR_BOTTOM_GAP + WEDDING_TAB_BAR_HEIGHT;
+    Math.max(insets.bottom, 8) + CHAT_INPUT_GAP_ABOVE_TAB_BAR;
+  console.log('tabBarTotal', tabBarTotal, { insets, topBarHeight });
   // Dock sits flush against the tab bar (bottom = tabBarTotal) so the eggshell
   // strip extends without gap. The padding inside controls visual breathing.
   const inputBottomOffset = tabBarTotal;
@@ -140,6 +140,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   inputDock: {
+    // backgroundColor: 'red', // for debugging
     position: 'absolute',
     left: 0,
     right: 0,

@@ -163,6 +163,7 @@ export function AddGiftSheet({
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           style={styles.kav}
           pointerEvents="box-none"
+          keyboardVerticalOffset={0}
         >
           <View
             style={[
@@ -604,7 +605,9 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.4)',
   },
   kav: {
+    flex: 1,
     width: '100%',
+    justifyContent: 'flex-end',
   },
   sheet: {
     backgroundColor: TOKENS.eggshell,

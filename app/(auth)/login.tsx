@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
   },
   heroContainer: {
     flex: 1,
-    minHeight: 280,
+    // minHeight: 280,
     overflow: 'hidden',
     position: 'relative',
     borderBottomWidth: 1,
