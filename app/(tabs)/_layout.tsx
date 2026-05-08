@@ -1,21 +1,17 @@
 import React from 'react';
-import { Tabs } from 'expo-router';
-import { CustomTabBar } from '../../src/components/ui/CustomTabBar';
+import { Stack } from 'expo-router';
 
-export default function TabsLayout() {
+export default function RootStackLayout() {
   return (
-    <Tabs
-      tabBar={props => <CustomTabBar {...props} />}
-      screenOptions={{ headerShown: false }}
+    <Stack
+      screenOptions={{
+        headerShown: false,
+        contentStyle: { backgroundColor: 'transparent' },
+        animation: 'fade',
+      }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Weddings' }} />
-      <Tabs.Screen name="munshi" options={{ title: 'Munshi' }} />
-      <Tabs.Screen name="analytics" options={{ title: 'Analytics' }} />
-      <Tabs.Screen name="more" options={{ title: 'More' }} />
-      <Tabs.Screen
-        name="new-wedding"
-        options={{ title: 'New Wedding', tabBarStyle: { display: 'none' } }}
-      />
-    </Tabs>
+      <Stack.Screen name="index" />
+      <Stack.Screen name="new-wedding" options={{ animation: 'slide_from_bottom' }} />
+    </Stack>
   );
 }

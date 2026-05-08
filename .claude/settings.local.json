@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node \"C:/Users/akshatgopal/.claude/skills/impeccable/scripts/load-context.mjs\")"
+    ]
+  }
+}

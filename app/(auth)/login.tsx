@@ -38,13 +38,13 @@ export default function LoginScreen() {
           pointerEvents="none"
         />
         <View style={[styles.logoStrip, { top: insets.top + 16 }]}>
-          <View style={styles.logoMini}>
+          {/* <View style={styles.logoMini}>
             <Image
               source={require('../../assets/images/lifafa-logo.png')}
               style={styles.logoMiniImg}
               resizeMode="cover"
             />
-          </View>
+          </View> */}
           <Text style={styles.logoText}>lifafa.ai</Text>
         </View>
       </View>

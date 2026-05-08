@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git -C \"C:/Users/akshatgopal/Desktop/proj/lifafa-mobile\" status)",
+      "Bash(git -C \"C:/Users/akshatgopal/Desktop/proj/lifafa-mobile\" merge --ff-only claude/great-proskuriakova-3efa9c)",
+      "Bash(git -C \"C:/Users/akshatgopal/Desktop/proj/lifafa-mobile\" log --oneline -3)",
+      "Bash(git -C \"C:/Users/akshatgopal/Desktop/proj/lifafa-mobile\" worktree remove --force \"C:/Users/akshatgopal/Desktop/proj/lifafa-mobile/.claude/worktrees/great-proskuriakova-3efa9c\")",
+      "Bash(git -C \"C:/Users/akshatgopal/Desktop/proj/lifafa-mobile\" branch -d claude/great-proskuriakova-3efa9c)",
+      "Bash(git -C \"C:/Users/akshatgopal/Desktop/proj/lifafa-mobile\" worktree list)",
+      "Bash(git -C \"C:/Users/akshatgopal/Desktop/proj/lifafa-mobile\" branch)",
+      "PowerShell(Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.InterfaceAlias -notmatch 'Loopback|vEthernet|VirtualBox|VMware|WSL' -and $_.IPAddress -notmatch '^169\\\\.254' -and $_.PrefixOrigin -eq 'Dhcp' } | Select-Object InterfaceAlias, IPAddress | Format-Table -AutoSize)",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://192.168.29.168:8000/health\" -UseBasicParsing -TimeoutSec 5; Write-Output \"STATUS: $\\($r.StatusCode\\)\"; Write-Output \"BODY: $\\($r.Content\\)\" } catch { Write-Output \"FAIL via LAN IP: $\\($_.Exception.Message\\)\" }; Write-Output \"---LOCALHOST---\"; try { $r = Invoke-WebRequest -Uri \"http://localhost:8000/health\" -UseBasicParsing -TimeoutSec 5; Write-Output \"STATUS: $\\($r.StatusCode\\)\"; Write-Output \"BODY: $\\($r.Content\\)\" } catch { Write-Output \"FAIL via localhost: $\\($_.Exception.Message\\)\" }; Write-Output \"---LISTEN PORT 8000---\"; Get-NetTCPConnection -LocalPort 8000 -State Listen -ErrorAction SilentlyContinue | Select-Object LocalAddress, LocalPort, State, OwningProcess | Format-Table -AutoSize)"
+    ]
+  }
+}

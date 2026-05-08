@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-05-07T00:00:00.000Z",
+  "title": "Design System: Lifafa",
+  "extensions": {
+    "colorMeta": {
+      "indigo-deep": {
+        "role": "primary",
+        "displayName": "Indigo Deep",
+        "canonical": "oklch(50% 0.20 270)",
+        "tonalRamp": [
+          "oklch(15% 0.08 270)",
+          "oklch(25% 0.13 270)",
+          "oklch(35% 0.17 270)",
+          "oklch(45% 0.19 270)",
+          "oklch(55% 0.20 270)",
+          "oklch(70% 0.15 270)",
+          "oklch(82% 0.09 270)",
+          "oklch(95% 0.03 270)"
+        ]
+      },
+      "violet-mid": {
+        "role": "primary",
+        "displayName": "Violet Mid",
+        "canonical": "oklch(52% 0.18 295)",
+        "tonalRamp": [
+          "oklch(15% 0.08 295)",
+          "oklch(25% 0.12 295)",
+          "oklch(35% 0.16 295)",
+          "oklch(45% 0.18 295)",
+          "oklch(55% 0.18 295)",
+          "oklch(70% 0.14 295)",
+          "oklch(82% 0.08 295)",
+          "oklch(95% 0.03 295)"
+        ]
+      },
+      "mauve-soft": {
+        "role": "primary",
+        "displayName": "Mauve Soft",
+        "canonical": "oklch(63% 0.13 340)",
+        "tonalRamp": [
+          "oklch(15% 0.06 340)",
+          "oklch(25% 0.09 340)",
+          "oklch(38% 0.12 340)",
+          "oklch(50% 0.13 340)",
+          "oklch(63% 0.13 340)",
+          "oklch(75% 0.10 340)",
+          "oklch(85% 0.06 340)",
+          "oklch(95% 0.03 340)"
+        ]
+      },
+      "rose-dusk": {
+        "role": "primary",
+        "displayName": "Rose Dusk",
+        "canonical": "oklch(75% 0.10 5)",
+        "tonalRamp": [
+          "oklch(20% 0.04 5)",
+          "oklch(32% 0.07 5)",
+          "oklch(45% 0.09 5)",
+          "oklch(58% 0.10 5)",
+          "oklch(70% 0.10 5)",
+          "oklch(80% 0.08 5)",
+          "oklch(88% 0.05 5)",
+          "oklch(95% 0.02 5)"
+        ]
+      },
+      "lavender-accent": {
+        "role": "secondary",
+        "displayName": "Lavender Accent",
+        "canonical": "oklch(84% 0.06 295)",
+        "tonalRamp": [
+          "oklch(20% 0.03 295)",
+          "oklch(35% 0.05 295)",
+          "oklch(50% 0.07 295)",
+          "oklch(62% 0.07 295)",
+          "oklch(74% 0.07 295)",
+          "oklch(84% 0.06 295)",
+          "oklch(91% 0.04 295)",
+          "oklch(97% 0.015 295)"
+        ]
+      },
+      "lavender-light": {
+        "role": "secondary",
+        "displayName": "Lavender Light",
+        "canonical": "oklch(94% 0.025 295)",
+        "tonalRamp": [
+          "oklch(35% 0.02 295)",
+          "oklch(50% 0.025 295)",
+          "oklch(65% 0.03 295)",
+          "oklch(75% 0.03 295)",
+          "oklch(84% 0.03 295)",
+          "oklch(90% 0.025 295)",
+          "oklch(94% 0.025 295)",
+          "oklch(98% 0.01 295)"
+        ]
+      },
+      "ink-deep": {
+        "role": "tertiary",
+        "displayName": "Ink Deep",
+        "canonical": "oklch(25% 0.13 280)",
+        "tonalRamp": [
+          "oklch(10% 0.05 280)",
+          "oklch(18% 0.10 280)",
+          "oklch(25% 0.13 280)",
+          "oklch(35% 0.14 280)",
+          "oklch(48% 0.13 280)",
+          "oklch(62% 0.10 280)",
+          "oklch(78% 0.06 280)",
+          "oklch(92% 0.025 280)"
+        ]
+      },
+      "page-bg": {
+        "role": "neutral",
+        "displayName": "Page Bg (Warm Near-Black)",
+        "canonical": "oklch(13% 0.005 280)",
+        "tonalRamp": [
+          "oklch(8% 0.003 280)",
+          "oklch(13% 0.005 280)",
+          "oklch(20% 0.007 280)",
+          "oklch(32% 0.008 280)",
+          "oklch(48% 0.008 280)",
+          "oklch(64% 0.007 280)",
+          "oklch(80% 0.005 280)",
+          "oklch(96% 0.003 280)"
+        ]
+      },
+      "white-warm": {
+        "role": "neutral",
+        "displayName": "Warm White",
+        "canonical": "oklch(99% 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0.003 280)",
+          "oklch(30% 0.003 280)",
+          "oklch(48% 0.003 280)",
+          "oklch(64% 0.003 280)",
+          "oklch(78% 0.003 280)",
+          "oklch(88% 0.002 280)",
+          "oklch(94% 0.002 280)",
+          "oklch(99% 0 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero moments only — splash hero text, welcome screens, the rare 'this matters' headline. GeistMono Light at 28px with -0.56px letter-spacing reads as an inscription, not a header."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles, empty-state headings, screen headers. The most common heading size in the app."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Subsection titles, card-group labels, smaller emphasis."
+      },
+      "body-lg": {
+        "displayName": "Body Large",
+        "purpose": "Primary copy on quiet screens — welcome paragraphs, onboarding, anything that wants room."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "The default body size. Card text, descriptions, supporting copy. Floor for accessibility (older relatives use this app)."
+      },
+      "body-emphasis": {
+        "displayName": "Body Emphasis",
+        "purpose": "Card titles, button labels, the 'name' line on a wedding card. DM Sans SemiBold 600 with -0.2px letter-spacing."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tab-bar labels, micro-metadata. Only place letter-spacing goes positive (+1.1px), kept slight so it reads as quiet structure not all-caps shouting."
+      },
+      "mono-input": {
+        "displayName": "Mono Input",
+        "purpose": "Phone numbers, OTP digits, amounts. Wherever numerals must align across rows. Returning to GeistMono is a quiet signal that the data is structured."
+      }
+    },
+    "shadows": [
+      {
+        "name": "cta-glow",
+        "value": "0 4px 10px rgba(200,184,255,0.20)",
+        "purpose": "The only shadow in the system. Lavender-tinted glow under the primary CTA pill. Reads as soft venue light catching the warm-white card from below."
+      }
+    ],
+    "motion": [
+      {
+        "name": "press-opacity-primary",
+        "value": "activeOpacity 0.82",
+        "purpose": "Primary button press feedback. Opacity drop only — no transform, no scale, no color shift."
+      },
+      {
+        "name": "press-opacity-ghost",
+        "value": "activeOpacity 0.70",
+        "purpose": "Ghost button and tab-bar item press feedback."
+      },
+      {
+        "name": "press-opacity-card",
+        "value": "activeOpacity 0.85",
+        "purpose": "Wedding-card press feedback. Slightly less opacity drop than buttons because the card is larger and the user expects subtler response."
+      },
+      {
+        "name": "ease-out-quint",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Default easing for entrances and state transitions. Exponential ease-out, no bounce, no elastic."
+      }
+    ],
+    "breakpoints": [
+      { "name": "phone", "value": "0px", "purpose": "Default. Lifafa is portrait-only and phone-only (no tablet support). All layouts assume a single phone column." },
+      { "name": "phone-lg", "value": "414px", "purpose": "Larger phones (iPhone Plus / Pro Max class). Type and spacing stay the same; gutters can breathe slightly." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The warm-white pill. Used for the principal action on a screen, never twice. Carries the system's only shadow.",
+      "html": "<button class=\"ds-btn-primary\">Continue</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 24px; border: none; border-radius: 9999px; background: rgba(255,255,255,0.92); color: #2A1F6E; font-family: 'DM Sans', system-ui, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0; cursor: pointer; box-shadow: 0 4px 10px rgba(200,184,255,0.20); transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-primary:hover { opacity: 0.92; } .ds-btn-primary:active { opacity: 0.82; } .ds-btn-primary:focus-visible { outline: 2px solid rgba(180,160,240,0.7); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Translucent secondary action. Pairs with a primary, or stands alone on calm screens.",
+      "html": "<button class=\"ds-btn-ghost\">Use phone instead</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 24px; border: 1.5px solid rgba(253,252,252,0.25); border-radius: 9999px; background: rgba(255,255,255,0.08); color: rgba(253,252,252,0.92); font-family: 'DM Sans', system-ui, sans-serif; font-size: 16px; font-weight: 600; cursor: pointer; transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), background 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-ghost:hover { background: rgba(255,255,255,0.12); } .ds-btn-ghost:active { opacity: 0.70; } .ds-btn-ghost:focus-visible { outline: 2px solid rgba(180,160,240,0.7); outline-offset: 3px; }"
+    },
+    {
+      "name": "Glass Input (with prefix)",
+      "kind": "input",
+      "refersTo": "input-glass",
+      "description": "The phone-number field. Mono type, prefix slot divided by hairline, lavender border on focus. Returns to mono whenever the user types digits.",
+      "html": "<label class=\"ds-input-wrap\"><span class=\"ds-input-prefix\">+91</span><input class=\"ds-input-field\" type=\"tel\" inputmode=\"numeric\" placeholder=\"98765 43210\" /></label>",
+      "css": ".ds-input-wrap { display: flex; align-items: stretch; background: rgba(255,255,255,0.08); border: 1px solid rgba(253,252,252,0.15); border-radius: 16px; overflow: hidden; transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-input-wrap:focus-within { border-color: rgba(180,160,240,0.7); } .ds-input-prefix { display: flex; align-items: center; padding: 14px 16px; border-right: 1px solid rgba(253,252,252,0.15); font-family: 'GeistMono', ui-monospace, monospace; font-size: 15px; color: #FDFCFC; } .ds-input-field { flex: 1; min-width: 0; padding: 14px 16px; border: 0; outline: none; background: transparent; font-family: 'GeistMono', ui-monospace, monospace; font-size: 16px; line-height: 22px; letter-spacing: 0.4px; color: #FDFCFC; } .ds-input-field::placeholder { color: rgba(253,252,252,0.6); }"
+    },
+    {
+      "name": "Wedding Card",
+      "kind": "card",
+      "refersTo": "card-wedding",
+      "description": "Glass tablet on the gradient. Two-column: name + date on the left, 56pt envelope thumbnail on the right.",
+      "html": "<a class=\"ds-card-wedding\" href=\"#\"><div class=\"ds-card-wedding__left\"><div class=\"ds-card-wedding__name\">Aanya & Rohan</div><div class=\"ds-card-wedding__date\">Sat, 14 Feb 2026</div></div><div class=\"ds-card-wedding__thumb\" aria-hidden=\"true\"><svg viewBox=\"0 0 32 24\" width=\"32\" height=\"24\" fill=\"none\" stroke=\"#FDFCFC\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><rect x=\"1\" y=\"1\" width=\"30\" height=\"22\" rx=\"2\"/><path d=\"M1 2 L16 14 L31 2\"/></svg></div></a>",
+      "css": ".ds-card-wedding { display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: rgba(255,255,255,0.08); border: 1px solid rgba(253,252,252,0.15); border-radius: 20px; text-decoration: none; transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-card-wedding:active { opacity: 0.85; } .ds-card-wedding__left { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; } .ds-card-wedding__name { font-family: 'DM Sans', system-ui, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: -0.2px; color: #FDFCFC; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ds-card-wedding__date { font-family: 'DM Sans', system-ui, sans-serif; font-size: 12px; color: rgba(253,252,252,0.6); } .ds-card-wedding__thumb { width: 56px; height: 56px; border-radius: 16px; background: rgba(255,255,255,0.18); border: 1px solid rgba(253,252,252,0.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }"
+    },
+    {
+      "name": "Tab Bar",
+      "kind": "nav",
+      "refersTo": "tab-bar",
+      "description": "Floating chrome that sits above the gradient. Pill-shaped pane, 4 equal slots, opacity-only state changes.",
+      "html": "<nav class=\"ds-tabbar\" aria-label=\"Primary\"><a class=\"ds-tabbar__item ds-tabbar__item--active\" aria-current=\"page\"><span class=\"ds-tabbar__icon\">✉</span><span class=\"ds-tabbar__label\">Weddings</span></a><a class=\"ds-tabbar__item\"><span class=\"ds-tabbar__icon\">○</span><span class=\"ds-tabbar__label\">Munshi</span></a><a class=\"ds-tabbar__item\"><span class=\"ds-tabbar__icon\">▤</span><span class=\"ds-tabbar__label\">Analytics</span></a><a class=\"ds-tabbar__item\"><span class=\"ds-tabbar__icon\">⋯</span><span class=\"ds-tabbar__label\">More</span></a></nav>",
+      "css": ".ds-tabbar { display: flex; padding: 10px 8px; background: rgba(20,16,40,0.85); border: 1px solid rgba(253,252,252,0.15); border-radius: 28px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); } .ds-tabbar__item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 0; text-decoration: none; cursor: pointer; opacity: 0.55; transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-tabbar__item:hover { opacity: 0.80; } .ds-tabbar__item--active { opacity: 1; } .ds-tabbar__icon { font-size: 20px; color: #FDFCFC; line-height: 1; } .ds-tabbar__label { font-family: 'DM Sans', system-ui, sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 0.2px; color: rgba(253,252,252,0.6); } .ds-tabbar__item--active .ds-tabbar__label { color: #FDFCFC; }"
+    },
+    {
+      "name": "Empty State",
+      "kind": "custom",
+      "refersTo": "empty-state-heading",
+      "description": "A quiet room. Single emoji motif, mono-light heading, soft sub. No CTA inside the empty body — actions live elsewhere on the screen.",
+      "html": "<div class=\"ds-empty\"><div class=\"ds-empty__icon\" aria-hidden=\"true\">✉</div><div class=\"ds-empty__heading\">No weddings yet</div><div class=\"ds-empty__sub\">Tap the plus to log your first one. We'll keep it private.</div></div>",
+      "css": ".ds-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 32px; text-align: center; } .ds-empty__icon { font-size: 44px; line-height: 1; margin-bottom: 4px; color: rgba(253,252,252,0.92); } .ds-empty__heading { font-family: 'GeistMono', ui-monospace, monospace; font-size: 22px; font-weight: 300; line-height: 28px; letter-spacing: -0.44px; color: #FDFCFC; } .ds-empty__sub { font-family: 'DM Sans', system-ui, sans-serif; font-size: 14px; line-height: 20px; color: rgba(253,252,252,0.6); max-width: 28ch; }"
+    },
+    {
+      "name": "Gradient Canvas",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "The full-bleed surface every screen sits on. The four-stop Lifafa Gradient under a 4.5% fractal-noise grain. Never override per-screen.",
+      "html": "<div class=\"ds-canvas\"><svg class=\"ds-canvas__grain\" aria-hidden=\"true\"><filter id=\"ds-grain\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.85\" numOctaves=\"4\" stitchTiles=\"stitch\"/><feColorMatrix type=\"saturate\" values=\"0\"/></filter><rect width=\"100%\" height=\"100%\" filter=\"url(#ds-grain)\"/></svg><div class=\"ds-canvas__content\"><div class=\"ds-canvas__hero\">Every gift, remembered.</div></div></div>",
+      "css": ".ds-canvas { position: relative; width: 100%; min-height: 480px; border-radius: 28px; overflow: hidden; background: linear-gradient(150deg, #4A52D8 0%, #7B55C8 40%, #C47AB8 75%, #E8A0B0 100%); } .ds-canvas__grain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.045; pointer-events: none; mix-blend-mode: normal; } .ds-canvas__content { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 480px; padding: 32px; text-align: center; } .ds-canvas__hero { font-family: 'GeistMono', ui-monospace, monospace; font-size: 28px; font-weight: 300; line-height: 34px; letter-spacing: -0.56px; color: #FDFCFC; max-width: 16ch; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Dusk at the Wedding",
+    "overview": "Lifafa lives in the hour between ceremony and dinner: the sky bleeding from indigo to rose, the hall settling, the munshi's pen ready, the family glancing at their phones between embraces. The system honors that hour. A four-stop gradient runs the length of the canvas (indigo → violet → mauve → dusty rose); a fine fractal grain sits over it like venue light through fabric; everything else is restrained — translucent glass surfaces, mono inscriptions, soft-lavender accents, and one warm-white CTA that catches the light like a card laid on a table.\n\nWhat Lifafa explicitly is not: a SaaS dashboard with cream backgrounds and a single blue accent (its anti-reference). It is also not an Indian-wedding cliché. The product is for an Indian audience; it does not perform Indianness. And it is not a fintech app: gifts are recorded, not moved.\n\nThe aesthetic family the system commits to: the precision of Linear, the personal warmth of Things 3 and Bear, in a saturated dark canvas that knows it's an evening app for an evening event. Density is moderate. Motion is restrained. Type pairs a light monospace display (GeistMono Light) against a humanist sans body (DM Sans), so headings read as inscriptions and body reads as voice.",
+    "keyCharacteristics": [
+      "Four-stop dusk gradient as canvas, not accent. The color is the surface.",
+      "Glass-on-gradient layering. Translucent fills + 1px borders, almost flat.",
+      "Mono display, sans body. Tight negative letter-spacing on display sizes.",
+      "Soft-lavender (#D4CCF0) is the brand accent. Replaces gold from the prototype.",
+      "Grain overlay (4.5% opacity) on every gradient surface. Tactile, never digital-clean.",
+      "Pill buttons (52pt height, fully rounded). Cards at 20px radius. Inputs at 16px.",
+      "One shadow vocabulary: a lavender-tinted glow under the primary CTA. Nothing else floats."
+    ],
+    "rules": [
+      { "name": "The Drenched Canvas Rule", "body": "The Lifafa Gradient is not an accent. It is the surface. Do not use it as a button background, a chip, a pill, or a card. Use it as the bleed under everything. Solid colors live on the things that lift off the canvas: the CTA pill, the tab bar, modals.", "section": "colors" },
+      { "name": "The Warm-White Rule", "body": "Body type is #FDFCFC, never #fff. The 0.4% off-white is intentional. It reads as paper, not screen.", "section": "colors" },
+      { "name": "The Lavender-or-Nothing Rule", "body": "Accent color is soft lavender (#D4CCF0) or it is absent. No teal, no gold, no marigold, no neon. The prototype's gold was rejected; do not bring it back.", "section": "colors" },
+      { "name": "The Mono-Display Rule", "body": "Headings are monospace. Do not switch to a serif or a sans for 'premium feel.' The mono is the premium feel — it reads as a ledger inscription, not a SaaS hero.", "section": "typography" },
+      { "name": "The Tight-Display Rule", "body": "Display sizes carry negative letter-spacing (-0.36 to -0.56 px). Body sizes are at zero. The compression on display is deliberate; do not loosen it.", "section": "typography" },
+      { "name": "The Mono-Returns-For-Numbers Rule", "body": "Whenever the user types digits (phone, OTP, amount, count), the input switches to GeistMono. This is muscle memory across the app and a quiet signal that the data is structured.", "section": "typography" },
+      { "name": "The Glass-Not-Shadow Rule", "body": "Depth is communicated through translucent fills and hairline borders, not box-shadows. If you reach for a shadow, you have failed to find the right border opacity.", "section": "elevation" },
+      { "name": "The Grain-Is-Always-On Rule", "body": "Every gradient screen has a 4.5% grain overlay. Removing it makes the gradient look cheap and digital. The grain is part of the surface; it is not an 'effect.'", "section": "elevation" },
+      { "name": "The Single-Glow Rule", "body": "The primary CTA is the only thing that glows. Shadows are not a vocabulary in this system; they are a single accent.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do anchor every gradient screen with the four-stop Lifafa Gradient (#4A52D8 → #7B55C8 → #C47AB8 → #E8A0B0 at [0, 0.4, 0.75, 1]). The gradient is the surface, not an accent.",
+      "Do use the warm-white pill (rgba(255,255,255,0.92) / #2A1F6E text) for the principal action on a screen.",
+      "Do put a 4.5% grain overlay over every gradient surface. Without it the gradient looks digital.",
+      "Do use GeistMono Light for headings, DM Sans for body, and switch back to GeistMono Regular for any field that takes digits.",
+      "Do use translucent glass fills + 1px hairline borders to communicate depth. The whole system is one elevation step away from flat.",
+      "Do keep negative letter-spacing on display sizes (-0.36 to -0.56 px). Compression is part of the inscription character.",
+      "Do keep primary munshi actions in the lower half of the screen (single-hand reach, per PRODUCT.md).",
+      "Do keep body type at 15px or larger. The audience includes older relatives; thin/small body type is forbidden."
+    ],
+    "donts": [
+      "Don't introduce gold, marigold orange, maroon, or any wedding-cliché ornament (henna swirls, Devanagari display fonts used decoratively, pattern fills). PRODUCT.md rejects 'Indian-wedding-cliché design'; the visual system enforces the same line.",
+      "Don't style this app like a generic SaaS dashboard: cream/white surfaces, neutral grays, a single blue accent, sans-serif everything.",
+      "Don't import fintech / payments tropes (transaction tickers, balance cards with sparklines, navy-and-gold 'trust' gradients). Lifafa records gifts; it does not move money.",
+      "Don't import consumer-social patterns (photo grids, like buttons, big rounded image cards in feeds). There is no feed.",
+      "Don't use #000 or #fff. All neutrals tint warm-violet (#0c0c0f for page-bg, #FDFCFC for warm-white).",
+      "Don't add new shadow tokens. The CTA glow is the entire shadow vocabulary.",
+      "Don't use gradient text (background-clip: text). Emphasis comes from weight and size.",
+      "Don't use side-stripe borders (a 3-4px colored border-left on cards or alerts). Use full hairlines or background tints.",
+      "Don't introduce a second accent. Lavender (#D4CCF0) or nothing.",
+      "Don't reach for a modal as the first answer. Use inline progressive disclosure first.",
+      "Don't stack two glass surfaces (a card inside a card). Nested cards are always wrong.",
+      "Don't animate layout properties (width, height, padding, margin). Animate opacity, transform, translateY. Ease out with quart/quint/expo curves.",
+      "Don't reduce the grain opacity to 'clean it up.' The grain is the surface texture; removing it kills the aesthetic."
+    ]
+  }
+}

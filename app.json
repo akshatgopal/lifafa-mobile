@@ -18,7 +18,9 @@
         "NSAppTransportSecurity": {
           "NSAllowsArbitraryLoads": true,
           "NSAllowsLocalNetworking": true
-        }
+        },
+        "NSCameraUsageDescription": "Capture envelope photos to log gifts.",
+        "NSPhotoLibraryUsageDescription": "Pick envelope photos from your library to log gifts."
       }
     },
     "android": {

@@ -73,8 +73,8 @@ export default function NewWeddingScreen() {
           ]}
         >
           <View style={styles.headBlock}>
-            <Text style={styles.eyebrow}>NEW WEDDING</Text>
-            <Text style={styles.heading}>Add a wedding{'\n'}to your ledger</Text>
+            <Text style={styles.eyebrow}>NEW EVENT</Text>
+            <Text style={styles.heading}>Add a celebration{'\n'}to your ledger</Text>
             <Text style={styles.sub}>
               Give it a name and (optionally) a date. You can add gifts later.
             </Text>
@@ -83,7 +83,7 @@ export default function NewWeddingScreen() {
           <View style={styles.fieldGroup}>
             <Text style={styles.label}>Event name</Text>
             <GlassInput
-              placeholder="e.g. Neha & Virat"
+              placeholder="e.g. Neha & Virat Wedding Day"
               value={eventName}
               onChangeText={setEventName}
               autoCapitalize="words"
