@@ -22,9 +22,7 @@ export function WeddingRow({ name, date, stats, variant, onPress }: WeddingRowPr
     ? formatInr(stats.total_inr)
     : cd?.label ?? formatEventDate(date);
 
-  const sub = isPast
-    ? `${formatCount(stats.lifafa_count)} lifafas · ${formatEventDate(date)}`
-    : `${formatCount(stats.lifafa_count)} lifafas · ${formatEventDate(date)}`;
+  const sub = `${formatCount(stats.lifafa_count)} lifafas · ${formatEventDate(date)}`;
 
   return (
     <TouchableOpacity
@@ -35,10 +33,7 @@ export function WeddingRow({ name, date, stats, variant, onPress }: WeddingRowPr
       accessibilityLabel={`Open ledger for ${name}`}
     >
       <View style={styles.left}>
-        <Text
-          style={[styles.name, isPast && styles.namePast]}
-          numberOfLines={1}
-        >
+        <Text style={styles.name} numberOfLines={1}>
           {name || 'Untitled wedding'}
         </Text>
         <Text
@@ -65,45 +60,40 @@ const styles = StyleSheet.create({
     backgroundColor: TOKENS.glass,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: TOKENS.border,
+    borderColor: TOKENS.chalk,
     paddingVertical: 14,
-    paddingHorizontal: 16,
+    paddingHorizontal: 18,
     gap: 12,
     minHeight: 64,
   },
   rowPast: {
-    backgroundColor: 'rgba(255,255,255,0.04)',
-    borderColor: 'rgba(253,252,252,0.08)',
+    backgroundColor: 'transparent',
+    borderColor: TOKENS.chalk,
   },
   left: {
     flex: 1,
-    gap: 3,
+    gap: 4,
   },
   name: {
     fontFamily: FONTS.bodySemi,
-    fontSize: 15,
+    fontSize: 16,
     letterSpacing: -0.2,
-    color: TOKENS.white,
-  },
-  namePast: {
-    color: TOKENS.offWhite,
-    fontFamily: FONTS.bodyMed,
+    color: TOKENS.obsidian,
   },
   sub: {
     fontFamily: FONTS.body,
-    fontSize: 12,
-    color: TOKENS.dim,
+    fontSize: 13,
+    color: TOKENS.gravel,
   },
   subPast: {
-    color: TOKENS.dimmer,
+    color: TOKENS.slate,
   },
   trailing: {
     fontFamily: FONTS.mono,
-    fontSize: 13,
-    letterSpacing: 0.2,
-    color: TOKENS.offWhite,
+    fontSize: 14,
+    color: TOKENS.obsidian,
   },
   trailingPast: {
-    color: TOKENS.dim,
+    color: TOKENS.gravel,
   },
 });

@@ -10,29 +10,31 @@ interface CountdownChipProps {
   style?: ViewStyle;
 }
 
+// Achromatic chip system. State carried by fill (filled=today/active),
+// border-only (upcoming/soon), ghost (past) — never by hue.
 const TONE_STYLES: Record<CountdownTone, { bg: string; border: string; text: string; pulse: boolean }> = {
   today: {
-    bg: 'rgba(212,204,240,0.22)',
-    border: 'rgba(212,204,240,0.55)',
-    text: TOKENS.accent,
+    bg: TOKENS.obsidian,
+    border: TOKENS.obsidian,
+    text: TOKENS.eggshell,
     pulse: true,
   },
   soon: {
-    bg: 'rgba(212,204,240,0.12)',
-    border: 'rgba(212,204,240,0.35)',
-    text: TOKENS.accentLight,
+    bg: TOKENS.glass,
+    border: TOKENS.obsidian,
+    text: TOKENS.obsidian,
     pulse: false,
   },
   upcoming: {
-    bg: 'rgba(255,255,255,0.06)',
-    border: TOKENS.border,
-    text: TOKENS.offWhite,
+    bg: TOKENS.glass,
+    border: TOKENS.chalk,
+    text: TOKENS.obsidian,
     pulse: false,
   },
   past: {
-    bg: 'rgba(255,255,255,0.04)',
-    border: 'rgba(253,252,252,0.10)',
-    text: TOKENS.dim,
+    bg: 'transparent',
+    border: TOKENS.chalk,
+    text: TOKENS.gravel,
     pulse: false,
   },
 };
@@ -102,14 +104,14 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   label: {
-    fontFamily: FONTS.bodyMed,
+    fontFamily: FONTS.bodySemi,
   },
   labelMd: {
-    fontSize: 12,
-    letterSpacing: 0.2,
+    fontSize: 13,
+    letterSpacing: 0.5,
   },
   labelSm: {
-    fontSize: 11,
-    letterSpacing: 0.2,
+    fontSize: 12,
+    letterSpacing: 0.5,
   },
 });

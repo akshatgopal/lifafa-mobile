@@ -8,7 +8,6 @@ import {
   RefreshControl,
 } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Grain } from '../../src/components/ui/Grain';
 import { PillButton } from '../../src/components/ui/PillButton';
@@ -119,10 +118,10 @@ export default function WeddingsScreen() {
 
   const renderListHeader = () => (
     <View>
-      <View style={[styles.header, { paddingTop: insets.top + 12 }]}>
+      <View style={[styles.header, { paddingTop: insets.top + 16 }]}>
         <View style={styles.headerLeft}>
           <Text style={styles.eyebrow}>LIFAFA</Text>
-          <Text style={styles.title}>Your Events</Text>
+          <Text style={styles.title}>Your events</Text>
         </View>
 
         <View style={styles.headerRight}>
@@ -206,7 +205,7 @@ export default function WeddingsScreen() {
     return (
       <View style={styles.welcome}>
         <View style={styles.welcomeMark}>
-          <EnvelopeMark size={48} color={TOKENS.accent} strokeWidth={1.4} />
+          <EnvelopeMark size={40} color={TOKENS.obsidian} strokeWidth={1.4} />
         </View>
         <Text style={styles.welcomeHeading}>Your first lifafa starts here</Text>
         <Text style={styles.welcomeSub}>
@@ -217,13 +216,8 @@ export default function WeddingsScreen() {
   };
 
   return (
-    <View style={StyleSheet.absoluteFill}>
-      <LinearGradient
-        colors={TOKENS.gradPrimary as unknown as [string, string, ...string[]]}
-        locations={TOKENS.gradPrimaryLoc as unknown as [number, number, ...number[]]}
-        style={StyleSheet.absoluteFill}
-      />
-      <Grain opacity={0.045} />
+    <View style={[StyleSheet.absoluteFill, styles.canvas]}>
+      <Grain opacity={0.02} />
 
       <SectionList
         sections={sections}
@@ -257,19 +251,22 @@ export default function WeddingsScreen() {
           <RefreshControl
             refreshing={loading && hasAnyData}
             onRefresh={refetch}
-            tintColor={TOKENS.white}
+            tintColor={TOKENS.obsidian}
           />
         }
       />
 
       <View style={[styles.ctaWrap, { bottom: ctaBottomOffset }]}>
-        <PillButton label="+ Add new event" onPress={goAdd} />
+        <PillButton label="Add new event" onPress={goAdd} />
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  canvas: {
+    backgroundColor: TOKENS.eggshell,
+  },
   listContent: {
     paddingHorizontal: 20,
   },
@@ -278,25 +275,25 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-end',
     justifyContent: 'space-between',
-    paddingBottom: 18,
+    paddingBottom: 24,
     gap: 12,
   },
   headerLeft: {
     flex: 1,
-    gap: 4,
+    gap: 6,
   },
   eyebrow: {
-    fontFamily: FONTS.bodyMed,
-    fontSize: 11,
-    letterSpacing: 2.4,
-    color: TOKENS.dim,
+    fontFamily: FONTS.body,
+    fontSize: 13,
+    letterSpacing: 0.7,
+    color: TOKENS.gravel,
   },
   title: {
     fontFamily: FONTS.heading,
-    fontSize: 28,
-    lineHeight: 32,
-    color: TOKENS.white,
-    letterSpacing: -0.56,
+    fontSize: 32,
+    lineHeight: 38,
+    color: TOKENS.obsidian,
+    letterSpacing: -0.64,
   },
   headerRight: {
     flexDirection: 'row',
@@ -307,18 +304,18 @@ const styles = StyleSheet.create({
     minWidth: 32,
     height: 28,
     paddingHorizontal: 10,
-    borderRadius: 14,
+    borderRadius: 9999,
     backgroundColor: TOKENS.glass,
     borderWidth: 1,
-    borderColor: TOKENS.border,
+    borderColor: TOKENS.chalk,
     alignItems: 'center',
     justifyContent: 'center',
   },
   countText: {
     fontFamily: FONTS.mono,
-    fontSize: 12,
-    color: TOKENS.offWhite,
-    letterSpacing: 0.2,
+    fontSize: 13,
+    color: TOKENS.obsidian,
+    letterSpacing: 0,
   },
   profileChip: {
     width: 36,
@@ -326,7 +323,7 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     backgroundColor: TOKENS.glass,
     borderWidth: 1,
-    borderColor: TOKENS.border,
+    borderColor: TOKENS.chalk,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -347,23 +344,22 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    backgroundColor: 'rgba(255,255,255,0.06)',
-    borderRadius: 14,
+    backgroundColor: TOKENS.glass,
     borderWidth: 1,
-    borderColor: 'rgba(232,160,176,0.35)',
+    borderColor: TOKENS.chalk,
     paddingVertical: 12,
     paddingHorizontal: 14,
     marginBottom: 14,
   },
   errorTitle: {
     fontFamily: FONTS.bodySemi,
-    fontSize: 13,
-    color: TOKENS.white,
+    fontSize: 14,
+    color: TOKENS.obsidian,
   },
   errorMsg: {
     fontFamily: FONTS.body,
-    fontSize: 12,
-    color: TOKENS.dim,
+    fontSize: 13,
+    color: TOKENS.gravel,
     marginTop: 2,
   },
   retryBtn: {
@@ -372,13 +368,13 @@ const styles = StyleSheet.create({
     borderRadius: 9999,
     backgroundColor: TOKENS.glass,
     borderWidth: 1,
-    borderColor: TOKENS.borderMid,
+    borderColor: TOKENS.chalk,
   },
   retryText: {
     fontFamily: FONTS.bodySemi,
-    fontSize: 12,
-    color: TOKENS.white,
-    letterSpacing: 0.2,
+    fontSize: 13,
+    color: TOKENS.obsidian,
+    letterSpacing: 0.5,
   },
 
   errorEmpty: {
@@ -391,15 +387,16 @@ const styles = StyleSheet.create({
   },
   errorEmptyHeading: {
     fontFamily: FONTS.heading,
-    fontSize: 22,
-    color: TOKENS.white,
-    letterSpacing: -0.44,
+    fontSize: 20,
+    color: TOKENS.obsidian,
+    letterSpacing: -0.4,
+    lineHeight: 28,
     textAlign: 'center',
   },
   errorEmptySub: {
     fontFamily: FONTS.body,
     fontSize: 14,
-    color: TOKENS.dim,
+    color: TOKENS.gravel,
     textAlign: 'center',
     lineHeight: 20,
   },
@@ -412,26 +409,26 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingTop: 32,
+    paddingTop: 40,
     paddingHorizontal: 20,
     gap: 14,
   },
   welcomeMark: {
-    width: 76,
-    height: 76,
-    borderRadius: 38,
+    width: 72,
+    height: 72,
+    borderRadius: 36,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(212,204,240,0.10)',
+    backgroundColor: TOKENS.glass,
     borderWidth: 1,
-    borderColor: 'rgba(212,204,240,0.28)',
+    borderColor: TOKENS.chalk,
     marginBottom: 4,
   },
   welcomeHeading: {
     fontFamily: FONTS.heading,
     fontSize: 24,
     lineHeight: 30,
-    color: TOKENS.white,
+    color: TOKENS.obsidian,
     letterSpacing: -0.48,
     textAlign: 'center',
     maxWidth: 280,
@@ -440,7 +437,7 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.body,
     fontSize: 14,
     lineHeight: 20,
-    color: TOKENS.dim,
+    color: TOKENS.gravel,
     textAlign: 'center',
     maxWidth: 300,
   },

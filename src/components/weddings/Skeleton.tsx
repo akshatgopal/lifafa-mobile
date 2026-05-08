@@ -35,8 +35,8 @@ function Bar({ w, h, opacityScale = 1, style }: { w: number | string; h: number;
         {
           width: w as any,
           height: h,
-          borderRadius: h >= 24 ? 12 : h / 2,
-          backgroundColor: TOKENS.glass,
+          borderRadius: h >= 24 ? 4 : h / 2,
+          backgroundColor: TOKENS.powder,
           opacity: pulse.interpolate({
             inputRange: [0.5, 0.85],
             outputRange: [0.5 * opacityScale, 0.85 * opacityScale],
@@ -86,12 +86,12 @@ export function RowSkeleton() {
 
 const heroStyles = StyleSheet.create({
   card: {
-    backgroundColor: 'rgba(255,255,255,0.06)',
-    borderRadius: 24,
+    backgroundColor: TOKENS.glass,
+    borderRadius: 16,
     borderWidth: 1,
-    borderColor: TOKENS.border,
-    paddingVertical: 18,
-    paddingHorizontal: 20,
+    borderColor: TOKENS.chalk,
+    paddingVertical: 20,
+    paddingHorizontal: 22,
     minHeight: 200,
   },
   topRow: {
@@ -102,7 +102,7 @@ const heroStyles = StyleSheet.create({
   },
   divider: {
     height: 1,
-    backgroundColor: 'rgba(253,252,252,0.08)',
+    backgroundColor: TOKENS.chalk,
     marginTop: 22,
     marginBottom: 18,
   },
@@ -119,9 +119,9 @@ const rowStyles = StyleSheet.create({
     backgroundColor: TOKENS.glass,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: TOKENS.border,
+    borderColor: TOKENS.chalk,
     paddingVertical: 14,
-    paddingHorizontal: 16,
+    paddingHorizontal: 18,
     gap: 12,
     minHeight: 64,
   },
