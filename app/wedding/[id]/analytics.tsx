@@ -41,7 +41,6 @@ function computeStats(entries: LedgerEntry[]): Stats {
       failedCount++;
       continue;
     }
-    // COMPLETED
     totalCompleted += e.amount ?? 0;
     giftCount++;
     if ((e.amount ?? 0) > topAmount) topAmount = e.amount;
@@ -91,7 +90,7 @@ export default function AnalyticsTab() {
       contentContainerStyle={[
         styles.scroll,
         {
-          paddingTop: topBarHeight + 4,
+          paddingTop: topBarHeight + 12,
           paddingBottom: bottomReserved + 16,
         },
       ]}
@@ -138,7 +137,7 @@ export default function AnalyticsTab() {
           label="Failed"
           value={`${stats.failedCount} ${stats.failedCount === 1 ? 'entry' : 'entries'}`}
           dim={stats.failedCount === 0}
-          tone={stats.failedCount > 0 ? 'rose' : undefined}
+          emphasized={stats.failedCount > 0}
         />
       </View>
 
@@ -169,12 +168,12 @@ function BreakdownRow({
   label,
   value,
   dim,
-  tone,
+  emphasized,
 }: {
   label: string;
   value: string;
   dim?: boolean;
-  tone?: 'rose';
+  emphasized?: boolean;
 }) {
   return (
     <View style={breakdownStyles.row}>
@@ -183,7 +182,7 @@ function BreakdownRow({
         style={[
           breakdownStyles.value,
           dim && breakdownStyles.dim,
-          tone === 'rose' && breakdownStyles.rose,
+          emphasized && breakdownStyles.emphasized,
         ]}
       >
         {value}
@@ -202,20 +201,20 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   breakdown: {
-    backgroundColor: 'rgba(255,255,255,0.05)',
-    borderRadius: 18,
+    backgroundColor: TOKENS.glass,
+    borderRadius: 16,
     borderWidth: 1,
-    borderColor: TOKENS.border,
-    paddingVertical: 14,
+    borderColor: TOKENS.chalk,
+    paddingVertical: 16,
     paddingHorizontal: 18,
     gap: 4,
     marginTop: 4,
   },
   breakdownLabel: {
-    fontFamily: FONTS.bodyMed,
-    fontSize: 10,
-    letterSpacing: 1.6,
-    color: TOKENS.dim,
+    fontFamily: FONTS.body,
+    fontSize: 13,
+    letterSpacing: 0.7,
+    color: TOKENS.gravel,
     marginBottom: 6,
   },
   emptyHint: {
@@ -224,42 +223,42 @@ const styles = StyleSheet.create({
   },
   emptyHintText: {
     fontFamily: FONTS.body,
-    fontSize: 12,
-    color: TOKENS.dim,
+    fontSize: 13,
+    color: TOKENS.gravel,
     textAlign: 'center',
-    lineHeight: 18,
+    lineHeight: 20,
   },
 });
 
 const tileStyles = StyleSheet.create({
   tile: {
     flex: 1,
-    backgroundColor: 'rgba(255,255,255,0.06)',
-    borderRadius: 18,
+    backgroundColor: TOKENS.glass,
+    borderRadius: 16,
     borderWidth: 1,
-    borderColor: TOKENS.border,
-    paddingVertical: 16,
-    paddingHorizontal: 14,
+    borderColor: TOKENS.chalk,
+    paddingVertical: 18,
+    paddingHorizontal: 16,
     gap: 6,
-    minHeight: 92,
+    minHeight: 100,
   },
   label: {
-    fontFamily: FONTS.bodyMed,
-    fontSize: 10,
-    letterSpacing: 1.4,
-    color: TOKENS.dim,
+    fontFamily: FONTS.body,
+    fontSize: 13,
+    letterSpacing: 0.7,
+    color: TOKENS.gravel,
   },
   value: {
-    fontFamily: FONTS.mono,
-    fontSize: 22,
-    lineHeight: 26,
-    letterSpacing: -0.2,
-    color: TOKENS.white,
+    fontFamily: FONTS.heading,
+    fontSize: 28,
+    lineHeight: 32,
+    letterSpacing: -0.56,
+    color: TOKENS.obsidian,
   },
   unit: {
     fontFamily: FONTS.body,
-    fontSize: 11,
-    color: TOKENS.dim,
+    fontSize: 13,
+    color: TOKENS.gravel,
   },
 });
 
@@ -268,25 +267,26 @@ const breakdownStyles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingVertical: 8,
+    paddingVertical: 10,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: 'rgba(253,252,252,0.08)',
+    borderTopColor: TOKENS.chalk,
   },
   label: {
     fontFamily: FONTS.body,
-    fontSize: 13,
-    color: TOKENS.offWhite,
+    fontSize: 14,
+    color: TOKENS.obsidian,
+    lineHeight: 20,
   },
   value: {
     fontFamily: FONTS.mono,
-    fontSize: 13,
-    color: TOKENS.white,
-    letterSpacing: 0.2,
+    fontSize: 14,
+    color: TOKENS.obsidian,
   },
   dim: {
-    color: TOKENS.dim,
+    color: TOKENS.slate,
   },
-  rose: {
-    color: '#E8A0B0',
+  emphasized: {
+    fontFamily: FONTS.bodySemi,
+    color: TOKENS.obsidian,
   },
 });

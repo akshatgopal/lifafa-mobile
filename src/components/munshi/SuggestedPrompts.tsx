@@ -35,14 +35,13 @@ export function SuggestedPrompts({ prompts, onPick, disabled }: SuggestedPrompts
 const styles = StyleSheet.create({
   wrap: {
     marginTop: 4,
-    gap: 10,
+    gap: 12,
   },
   label: {
-    fontFamily: FONTS.bodyMed,
-    fontSize: 10,
-    letterSpacing: 1.6,
-    color: TOKENS.dim,
-    marginLeft: 2,
+    fontFamily: FONTS.body,
+    fontSize: 13,
+    letterSpacing: 0.7,
+    color: TOKENS.gravel,
   },
   chipsRow: {
     flexDirection: 'row',
@@ -51,22 +50,22 @@ const styles = StyleSheet.create({
   },
   chip: {
     paddingHorizontal: 14,
-    paddingVertical: 9,
+    paddingVertical: 8,
     borderRadius: 9999,
-    backgroundColor: 'rgba(255,255,255,0.10)',
+    backgroundColor: TOKENS.glass,
     borderWidth: 1,
-    borderColor: 'rgba(253,252,252,0.22)',
+    borderColor: TOKENS.chalk,
   },
   chipDisabled: {
-    opacity: 0.6,
+    opacity: 0.5,
   },
   chipText: {
-    fontFamily: FONTS.bodyMed,
-    fontSize: 12,
-    color: TOKENS.white,
-    letterSpacing: 0.2,
+    fontFamily: FONTS.body,
+    fontSize: 13,
+    color: TOKENS.obsidian,
+    letterSpacing: 0,
   },
   chipTextDisabled: {
-    color: TOKENS.dim,
+    color: TOKENS.slate,
   },
 });

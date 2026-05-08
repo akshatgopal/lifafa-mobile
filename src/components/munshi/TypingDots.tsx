@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
   row: {
     width: '100%',
     alignItems: 'flex-start',
-    marginBottom: 6,
+    marginBottom: 8,
   },
   bubble: {
     flexDirection: 'row',
@@ -57,16 +57,16 @@ const styles = StyleSheet.create({
     gap: 6,
     paddingVertical: 14,
     paddingHorizontal: 16,
-    backgroundColor: 'rgba(255,255,255,0.14)',
+    backgroundColor: TOKENS.glass,
     borderWidth: 1,
-    borderColor: 'rgba(253,252,252,0.20)',
-    borderRadius: 18,
-    borderTopLeftRadius: 6,
+    borderColor: TOKENS.chalk,
+    borderRadius: 16,
+    borderTopLeftRadius: 4,
   },
   dot: {
     width: 7,
     height: 7,
     borderRadius: 3.5,
-    backgroundColor: TOKENS.accent,
+    backgroundColor: TOKENS.obsidian,
   },
 });

@@ -147,7 +147,7 @@ export default function GiftsTab() {
         <Text style={styles.emptyHeading}>No gifts logged yet</Text>
         <Text style={styles.emptySub}>
           Tap{' '}
-          <Text style={styles.emptyEmph}>+ Add gift</Text>
+          <Text style={styles.emptyEmph}>Add gift</Text>
           {' '}below to record the first one.
         </Text>
       </View>
@@ -174,7 +174,7 @@ export default function GiftsTab() {
       contentContainerStyle={[
         styles.listContent,
         {
-          paddingTop: topBarHeight,
+          paddingTop: topBarHeight + 12,
           paddingBottom: bottomReserved + 8,
           flexGrow: 1,
         },
@@ -185,7 +185,7 @@ export default function GiftsTab() {
         <RefreshControl
           refreshing={loading && hasAnyEntries}
           onRefresh={refetch}
-          tintColor={TOKENS.white}
+          tintColor={TOKENS.obsidian}
           progressViewOffset={topBarHeight}
         />
       }
@@ -211,23 +211,22 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    backgroundColor: 'rgba(255,255,255,0.06)',
-    borderRadius: 14,
+    backgroundColor: TOKENS.glass,
     borderWidth: 1,
-    borderColor: 'rgba(232,160,176,0.35)',
+    borderColor: TOKENS.chalk,
     paddingVertical: 12,
     paddingHorizontal: 14,
     marginTop: 14,
   },
   errorTitle: {
     fontFamily: FONTS.bodySemi,
-    fontSize: 13,
-    color: TOKENS.white,
+    fontSize: 14,
+    color: TOKENS.obsidian,
   },
   errorMsg: {
     fontFamily: FONTS.body,
-    fontSize: 12,
-    color: TOKENS.dim,
+    fontSize: 13,
+    color: TOKENS.gravel,
     marginTop: 2,
   },
   retryBtn: {
@@ -236,13 +235,13 @@ const styles = StyleSheet.create({
     borderRadius: 9999,
     backgroundColor: TOKENS.glass,
     borderWidth: 1,
-    borderColor: TOKENS.borderMid,
+    borderColor: TOKENS.chalk,
   },
   retryText: {
     fontFamily: FONTS.bodySemi,
-    fontSize: 12,
-    color: TOKENS.white,
-    letterSpacing: 0.2,
+    fontSize: 13,
+    color: TOKENS.obsidian,
+    letterSpacing: 0.5,
   },
 
   errorEmpty: {
@@ -255,15 +254,16 @@ const styles = StyleSheet.create({
   },
   errorEmptyHeading: {
     fontFamily: FONTS.heading,
-    fontSize: 22,
-    color: TOKENS.white,
-    letterSpacing: -0.44,
+    fontSize: 20,
+    color: TOKENS.obsidian,
+    letterSpacing: -0.4,
+    lineHeight: 28,
     textAlign: 'center',
   },
   errorEmptySub: {
     fontFamily: FONTS.body,
     fontSize: 14,
-    color: TOKENS.dim,
+    color: TOKENS.gravel,
     textAlign: 'center',
     lineHeight: 20,
   },
@@ -274,29 +274,30 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingTop: 40,
     paddingHorizontal: 24,
-    gap: 6,
+    gap: 8,
   },
   emptyHeading: {
     fontFamily: FONTS.heading,
     fontSize: 20,
-    color: TOKENS.white,
+    color: TOKENS.obsidian,
     letterSpacing: -0.4,
+    lineHeight: 28,
     textAlign: 'center',
   },
   emptySub: {
     fontFamily: FONTS.body,
-    fontSize: 13,
-    color: TOKENS.dim,
+    fontSize: 14,
+    color: TOKENS.gravel,
     textAlign: 'center',
     lineHeight: 20,
   },
   emptyEmph: {
     fontFamily: FONTS.bodySemi,
-    color: TOKENS.offWhite,
+    color: TOKENS.obsidian,
   },
   emptyHint: {
     fontFamily: FONTS.body,
-    fontSize: 13,
-    color: TOKENS.dim,
+    fontSize: 14,
+    color: TOKENS.gravel,
   },
 });
