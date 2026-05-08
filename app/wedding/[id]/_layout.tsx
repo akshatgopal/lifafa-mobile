@@ -1,7 +1,6 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Tabs, useLocalSearchParams, useRouter, usePathname } from 'expo-router';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Grain } from '../../../src/components/ui/Grain';
 import { PillButton } from '../../../src/components/ui/PillButton';
@@ -59,15 +58,15 @@ export default function WeddingLayout() {
 
   return (
     <WeddingProvider value={ctxValue}>
-      <View style={StyleSheet.absoluteFill}>
-        <LinearGradient
-          colors={TOKENS.gradPrimary as unknown as [string, string, ...string[]]}
-          locations={TOKENS.gradPrimaryLoc as unknown as [number, number, ...number[]]}
-          style={StyleSheet.absoluteFill}
-        />
-        <Grain opacity={0.045} />
+      <View style={[StyleSheet.absoluteFill, styles.canvas]}>
+        <Grain opacity={0.02} />
 
-        <View style={[styles.topBar, { paddingTop: insets.top + TOP_BAR_PADDING_TOP }]}>
+        <View
+          style={[
+            styles.topBar,
+            { paddingTop: insets.top + TOP_BAR_PADDING_TOP },
+          ]}
+        >
           <TouchableOpacity
             onPress={() => router.back()}
             activeOpacity={0.7}
@@ -83,7 +82,6 @@ export default function WeddingLayout() {
             <Text style={styles.titleName} numberOfLines={1}>
               {name}
             </Text>
-            <Text style={styles.chevron}>▾</Text>
           </View>
 
           <View style={styles.topRight}>
@@ -94,6 +92,8 @@ export default function WeddingLayout() {
             ) : null}
           </View>
         </View>
+
+        <View style={[styles.topBarDivider, { top: topBarHeight - 1 }]} />
 
         <Tabs
           tabBar={props => <WeddingTabBar {...props} />}
@@ -110,7 +110,7 @@ export default function WeddingLayout() {
         {!sheetVisible && !isMunshiTab ? (
           <View style={[styles.ctaWrap, { bottom: ctaBottom }]} pointerEvents="box-none">
             <PillButton
-              label="+ Add gift"
+              label="Add gift"
               onPress={() => setSheetVisible(true)}
             />
           </View>
@@ -131,6 +131,9 @@ export default function WeddingLayout() {
 }
 
 const styles = StyleSheet.create({
+  canvas: {
+    backgroundColor: TOKENS.eggshell,
+  },
   topBar: {
     position: 'absolute',
     top: 0,
@@ -140,8 +143,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 16,
     paddingBottom: 14,
-    gap: 10,
+    gap: 12,
     zIndex: 10,
+    backgroundColor: TOKENS.eggshell,
+  },
+  topBarDivider: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    height: 1,
+    backgroundColor: TOKENS.chalk,
+    zIndex: 9,
   },
   backChip: {
     width: 36,
@@ -149,12 +161,12 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     backgroundColor: TOKENS.glass,
     borderWidth: 1,
-    borderColor: TOKENS.border,
+    borderColor: TOKENS.chalk,
     alignItems: 'center',
     justifyContent: 'center',
   },
   backIcon: {
-    color: TOKENS.white,
+    color: TOKENS.obsidian,
     fontSize: 22,
     lineHeight: 22,
     marginTop: -2,
@@ -166,17 +178,11 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   titleName: {
-    fontFamily: FONTS.bodySemi,
-    fontSize: 16,
-    letterSpacing: -0.2,
-    color: TOKENS.white,
+    fontFamily: FONTS.heading,
+    fontSize: 18,
+    letterSpacing: -0.36,
+    color: TOKENS.obsidian,
     flexShrink: 1,
-  },
-  chevron: {
-    fontFamily: FONTS.body,
-    fontSize: 12,
-    color: TOKENS.dim,
-    marginTop: 2,
   },
   topRight: {
     flexDirection: 'row',
@@ -184,18 +190,17 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   dateChip: {
-    paddingHorizontal: 10,
+    paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 9999,
     backgroundColor: TOKENS.glass,
     borderWidth: 1,
-    borderColor: TOKENS.border,
+    borderColor: TOKENS.chalk,
   },
   dateChipText: {
     fontFamily: FONTS.mono,
-    fontSize: 11,
-    color: TOKENS.offWhite,
-    letterSpacing: 0.2,
+    fontSize: 12,
+    color: TOKENS.gravel,
   },
   ctaWrap: {
     position: 'absolute',

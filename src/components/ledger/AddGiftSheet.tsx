@@ -63,7 +63,6 @@ export function AddGiftSheet({
 
   useEffect(() => {
     if (!visible) {
-      // reset on close
       setMode('manual');
       setAmount('');
       setName('');
@@ -71,7 +70,6 @@ export function AddGiftSheet({
       setImageUri(null);
       setSubmitting(false);
     } else {
-      // autofocus amount when sheet opens (manual mode default)
       const t = setTimeout(() => amountRef.current?.focus(), 240);
       return () => clearTimeout(t);
     }
@@ -162,9 +160,10 @@ export function AddGiftSheet({
         </TouchableWithoutFeedback>
 
         <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           style={styles.kav}
           pointerEvents="box-none"
+          keyboardVerticalOffset={0}
         >
           <View
             style={[
@@ -258,7 +257,7 @@ export function AddGiftSheet({
               />
               {mode === 'snap' ? (
                 <Text style={styles.hint}>
-                  Backend extracts guest details. Entry shows as “processing” for a moment.
+                  Backend extracts guest details. Entry shows as "processing" for a moment.
                 </Text>
               ) : null}
             </View>
@@ -367,11 +366,7 @@ function AmountInput({
 
   const borderColor = focusAnim.interpolate({
     inputRange: [0, 1],
-    outputRange: [TOKENS.border, 'rgba(212,204,240,0.55)'],
-  });
-  const bg = focusAnim.interpolate({
-    inputRange: [0, 1],
-    outputRange: ['rgba(255,255,255,0.05)', 'rgba(212,204,240,0.10)'],
+    outputRange: [TOKENS.chalk, TOKENS.obsidian],
   });
 
   const display = value
@@ -382,7 +377,7 @@ function AmountInput({
     <Animated.View
       style={[
         amountStyles.wrap,
-        { borderColor, backgroundColor: bg },
+        { borderColor },
       ]}
     >
       <Text style={amountStyles.label}>AMOUNT</Text>
@@ -393,12 +388,12 @@ function AmountInput({
           value={display}
           onChangeText={t => onChangeText(t.replace(/[^\d]/g, '').slice(0, 9))}
           placeholder="0"
-          placeholderTextColor={TOKENS.dimmer}
+          placeholderTextColor={TOKENS.slate}
           keyboardType="number-pad"
           onFocus={onFocus}
           onBlur={onBlur}
           style={amountStyles.input}
-          selectionColor={TOKENS.accent}
+          selectionColor={TOKENS.obsidian}
           maxLength={11}
         />
       </View>
@@ -528,7 +523,7 @@ function CloseGlyph() {
     <Svg width={14} height={14} viewBox="0 0 14 14" fill="none">
       <Path
         d="M2 2 L12 12 M12 2 L2 12"
-        stroke={TOKENS.offWhite}
+        stroke={TOKENS.obsidian}
         strokeWidth={1.6}
         strokeLinecap="round"
       />
@@ -537,10 +532,10 @@ function CloseGlyph() {
 }
 
 function CashGlyph({ active }: { active: boolean }) {
-  const color = active ? TOKENS.white : TOKENS.dim;
+  const color = active ? TOKENS.eggshell : TOKENS.obsidian;
   return (
     <Svg width={20} height={14} viewBox="0 0 22 14" fill="none">
-      <Rect x={1} y={1} width={20} height={12} rx={2} stroke={color} strokeWidth={1.4} />
+      <Rect x={1} y={1} width={20} height={12} rx={1} stroke={color} strokeWidth={1.4} />
       <Path
         d="M11 4.6 a2.4 2.4 0 1 0 0 4.8 a2.4 2.4 0 1 0 0 -4.8 z"
         stroke={color}
@@ -552,10 +547,10 @@ function CashGlyph({ active }: { active: boolean }) {
 }
 
 function EnvelopeGlyph({ active }: { active: boolean }) {
-  const color = active ? TOKENS.white : TOKENS.dim;
+  const color = active ? TOKENS.eggshell : TOKENS.obsidian;
   return (
     <Svg width={20} height={14} viewBox="0 0 22 16" fill="none">
-      <Rect x={1} y={1} width={20} height={14} rx={2} stroke={color} strokeWidth={1.4} />
+      <Rect x={1} y={1} width={20} height={14} rx={1} stroke={color} strokeWidth={1.4} />
       <Path
         d="M1 2 L11 9 L21 2"
         stroke={color}
@@ -570,11 +565,11 @@ function EnvelopeGlyph({ active }: { active: boolean }) {
 function CameraGlyph() {
   return (
     <Svg width={26} height={20} viewBox="0 0 26 20" fill="none">
-      <Rect x={1} y={4} width={24} height={15} rx={2.5} stroke={TOKENS.white} strokeWidth={1.5} />
-      <Path d="M8 4 L9.5 1.5 L16.5 1.5 L18 4" stroke={TOKENS.white} strokeWidth={1.5} strokeLinejoin="round" fill="none" />
+      <Rect x={1} y={4} width={24} height={15} rx={1.5} stroke={TOKENS.obsidian} strokeWidth={1.5} />
+      <Path d="M8 4 L9.5 1.5 L16.5 1.5 L18 4" stroke={TOKENS.obsidian} strokeWidth={1.5} strokeLinejoin="round" fill="none" />
       <Path
         d="M13 8 a4 4 0 1 0 0 8 a4 4 0 1 0 0 -8 z"
-        stroke={TOKENS.white}
+        stroke={TOKENS.obsidian}
         strokeWidth={1.5}
         fill="none"
       />
@@ -585,11 +580,11 @@ function CameraGlyph() {
 function PhotosGlyph() {
   return (
     <Svg width={24} height={22} viewBox="0 0 24 22" fill="none">
-      <Rect x={1} y={4} width={18} height={14} rx={2.5} stroke={TOKENS.white} strokeWidth={1.5} />
-      <Rect x={5} y={1} width={18} height={14} rx={2.5} stroke={TOKENS.white} strokeWidth={1.5} fill="none" />
+      <Rect x={1} y={4} width={18} height={14} rx={1.5} stroke={TOKENS.obsidian} strokeWidth={1.5} />
+      <Rect x={5} y={1} width={18} height={14} rx={1.5} stroke={TOKENS.obsidian} strokeWidth={1.5} fill="none" />
       <Path
         d="M5 12 L9 8 L13 12 L17 9 L23 14"
-        stroke={TOKENS.white}
+        stroke={TOKENS.obsidian}
         strokeWidth={1.5}
         strokeLinejoin="round"
         fill="none"
@@ -607,55 +602,57 @@ const styles = StyleSheet.create({
   },
   backdrop: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(8,6,18,0.78)',
+    backgroundColor: 'rgba(0,0,0,0.4)',
   },
   kav: {
+    flex: 1,
     width: '100%',
+    justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: 'rgba(20,16,38,0.985)',
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
+    backgroundColor: TOKENS.eggshell,
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
     borderTopWidth: 1,
-    borderColor: TOKENS.borderMid,
-    paddingTop: 10,
+    borderColor: TOKENS.chalk,
+    paddingTop: 12,
     paddingHorizontal: 20,
   },
   handle: {
     alignSelf: 'center',
-    width: 40,
+    width: 36,
     height: 4,
     borderRadius: 2,
-    backgroundColor: TOKENS.borderMid,
-    marginBottom: 14,
+    backgroundColor: TOKENS.chalk,
+    marginBottom: 18,
   },
   header: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: 10,
-    marginBottom: 14,
+    marginBottom: 18,
   },
   title: {
     fontFamily: FONTS.heading,
-    fontSize: 22,
-    color: TOKENS.white,
-    letterSpacing: -0.44,
-    lineHeight: 26,
+    fontSize: 28,
+    color: TOKENS.obsidian,
+    letterSpacing: -0.56,
+    lineHeight: 32,
   },
   subtitle: {
     fontFamily: FONTS.body,
-    fontSize: 12,
-    color: TOKENS.dim,
-    marginTop: 2,
-    letterSpacing: 0.2,
+    fontSize: 13,
+    color: TOKENS.gravel,
+    marginTop: 4,
+    lineHeight: 20,
   },
   closeBtn: {
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: 'rgba(255,255,255,0.06)',
+    backgroundColor: TOKENS.glass,
     borderWidth: 1,
-    borderColor: TOKENS.border,
+    borderColor: TOKENS.chalk,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -673,9 +670,9 @@ const styles = StyleSheet.create({
   },
   hint: {
     fontFamily: FONTS.body,
-    fontSize: 11,
-    lineHeight: 16,
-    color: TOKENS.dim,
+    fontSize: 13,
+    lineHeight: 20,
+    color: TOKENS.gravel,
     textAlign: 'center',
   },
 });
@@ -683,10 +680,10 @@ const styles = StyleSheet.create({
 const segStyles = StyleSheet.create({
   track: {
     flexDirection: 'row',
-    backgroundColor: 'rgba(255,255,255,0.05)',
-    borderRadius: 12,
+    backgroundColor: TOKENS.glass,
+    borderRadius: 9999,
     borderWidth: 1,
-    borderColor: TOKENS.border,
+    borderColor: TOKENS.chalk,
     padding: 4,
     gap: 4,
   },
@@ -694,56 +691,57 @@ const segStyles = StyleSheet.create({
     flex: 1,
     paddingVertical: 9,
     paddingHorizontal: 6,
-    borderRadius: 9,
+    borderRadius: 9999,
     alignItems: 'center',
     justifyContent: 'center',
     flexDirection: 'row',
     gap: 6,
   },
   segActive: {
-    backgroundColor: TOKENS.ctaBg,
+    backgroundColor: TOKENS.obsidian,
   },
   segDisabled: {},
   label: {
-    fontFamily: FONTS.bodyMed,
-    fontSize: 13,
-    letterSpacing: 0.2,
-    color: TOKENS.offWhite,
+    fontFamily: FONTS.bodySemi,
+    fontSize: 14,
+    letterSpacing: 0.5,
+    color: TOKENS.obsidian,
   },
   labelActive: {
-    color: TOKENS.ctaText,
-    fontFamily: FONTS.bodySemi,
+    color: TOKENS.eggshell,
   },
   labelDisabled: {
-    color: TOKENS.dimmer,
+    color: TOKENS.slate,
   },
   badge: {
-    paddingHorizontal: 5,
+    paddingHorizontal: 6,
     paddingVertical: 1,
     borderRadius: 9999,
-    backgroundColor: 'rgba(212,204,240,0.18)',
+    backgroundColor: TOKENS.glass,
+    borderWidth: 1,
+    borderColor: TOKENS.chalk,
   },
   badgeText: {
-    fontFamily: FONTS.bodyMed,
-    fontSize: 9,
-    letterSpacing: 0.8,
-    color: TOKENS.accentLight,
+    fontFamily: FONTS.bodySemi,
+    fontSize: 10,
+    letterSpacing: 0.5,
+    color: TOKENS.gravel,
   },
 });
 
 const amountStyles = StyleSheet.create({
   wrap: {
-    borderRadius: 22,
-    borderWidth: 1.5,
+    backgroundColor: TOKENS.glass,
+    borderWidth: 1,
     paddingTop: 14,
     paddingBottom: 18,
     paddingHorizontal: 20,
   },
   label: {
-    fontFamily: FONTS.bodyMed,
-    fontSize: 10,
-    letterSpacing: 1.6,
-    color: TOKENS.dim,
+    fontFamily: FONTS.body,
+    fontSize: 13,
+    letterSpacing: 0.7,
+    color: TOKENS.gravel,
     marginBottom: 6,
   },
   row: {
@@ -752,18 +750,19 @@ const amountStyles = StyleSheet.create({
   },
   currency: {
     fontFamily: FONTS.heading,
-    fontSize: 30,
-    color: TOKENS.dim,
+    fontSize: 36,
+    color: TOKENS.gravel,
     marginRight: 6,
-    lineHeight: 36,
+    lineHeight: 41,
+    letterSpacing: -0.72,
   },
   input: {
     flex: 1,
-    fontFamily: FONTS.mono,
-    fontSize: 40,
-    lineHeight: 46,
-    color: TOKENS.white,
-    letterSpacing: -1.2,
+    fontFamily: FONTS.heading,
+    fontSize: 48,
+    lineHeight: 52,
+    color: TOKENS.obsidian,
+    letterSpacing: -0.96,
     padding: 0,
     margin: 0,
   },
@@ -774,11 +773,10 @@ const fieldStyles = StyleSheet.create({
     gap: 8,
   },
   label: {
-    fontFamily: FONTS.bodyMed,
-    fontSize: 10,
-    letterSpacing: 1.6,
-    color: TOKENS.dim,
-    textTransform: 'uppercase',
+    fontFamily: FONTS.body,
+    fontSize: 13,
+    letterSpacing: 0.7,
+    color: TOKENS.gravel,
   },
   toggleRow: {
     flexDirection: 'row',
@@ -791,14 +789,14 @@ const fieldStyles = StyleSheet.create({
     justifyContent: 'center',
     gap: 8,
     paddingVertical: 14,
-    borderRadius: 14,
+    borderRadius: 9999,
     borderWidth: 1,
-    borderColor: TOKENS.border,
-    backgroundColor: 'rgba(255,255,255,0.04)',
+    borderColor: TOKENS.chalk,
+    backgroundColor: TOKENS.glass,
   },
   toggleActive: {
-    borderColor: 'rgba(212,204,240,0.55)',
-    backgroundColor: 'rgba(212,204,240,0.16)',
+    borderColor: TOKENS.obsidian,
+    backgroundColor: TOKENS.obsidian,
   },
   toggleIcon: {
     width: 22,
@@ -807,14 +805,13 @@ const fieldStyles = StyleSheet.create({
     justifyContent: 'center',
   },
   toggleLabel: {
-    fontFamily: FONTS.bodyMed,
-    fontSize: 13,
-    color: TOKENS.offWhite,
-    letterSpacing: 0.2,
+    fontFamily: FONTS.bodySemi,
+    fontSize: 14,
+    color: TOKENS.obsidian,
+    letterSpacing: 0.5,
   },
   toggleLabelActive: {
-    color: TOKENS.white,
-    fontFamily: FONTS.bodySemi,
+    color: TOKENS.eggshell,
   },
 });
 
@@ -827,10 +824,10 @@ const snapStyles = StyleSheet.create({
   btn: {
     flex: 1,
     minHeight: 112,
-    borderRadius: 18,
+    borderRadius: 16,
     borderWidth: 1,
-    borderColor: TOKENS.border,
-    backgroundColor: 'rgba(255,255,255,0.05)',
+    borderColor: TOKENS.chalk,
+    backgroundColor: TOKENS.glass,
     paddingVertical: 16,
     paddingHorizontal: 14,
     gap: 8,
@@ -847,22 +844,22 @@ const snapStyles = StyleSheet.create({
   btnLabel: {
     fontFamily: FONTS.bodySemi,
     fontSize: 14,
-    color: TOKENS.white,
-    letterSpacing: 0.2,
+    color: TOKENS.obsidian,
+    letterSpacing: 0.5,
   },
   btnDesc: {
     fontFamily: FONTS.body,
-    fontSize: 11,
-    lineHeight: 15,
-    color: TOKENS.dim,
+    fontSize: 13,
+    lineHeight: 20,
+    color: TOKENS.gravel,
   },
   previewWrap: {
     width: '100%',
     aspectRatio: 5 / 3,
-    borderRadius: 18,
+    borderRadius: 16,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: TOKENS.border,
+    borderColor: TOKENS.chalk,
     backgroundColor: TOKENS.glass,
     position: 'relative',
   },
@@ -875,17 +872,15 @@ const snapStyles = StyleSheet.create({
     position: 'absolute',
     bottom: 10,
     right: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
     borderRadius: 9999,
-    backgroundColor: 'rgba(8,6,18,0.7)',
-    borderWidth: 1,
-    borderColor: TOKENS.borderMid,
+    backgroundColor: TOKENS.obsidian,
   },
   replaceText: {
-    fontFamily: FONTS.bodyMed,
-    fontSize: 12,
-    color: TOKENS.white,
-    letterSpacing: 0.2,
+    fontFamily: FONTS.bodySemi,
+    fontSize: 13,
+    color: TOKENS.eggshell,
+    letterSpacing: 0.5,
   },
 });

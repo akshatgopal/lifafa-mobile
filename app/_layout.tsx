@@ -2,13 +2,9 @@ import React, { useEffect } from 'react';
 import { View } from 'react-native';
 import { Slot } from 'expo-router';
 import { useFonts } from 'expo-font';
-import {
-  DMSans_400Regular,
-  DMSans_500Medium,
-  DMSans_600SemiBold,
-} from '@expo-google-fonts/dm-sans';
 import * as SplashScreen from 'expo-splash-screen';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { StatusBar } from 'expo-status-bar';
 import { TOKENS } from '../src/constants/tokens';
 
 SplashScreen.preventAutoHideAsync();
@@ -17,9 +13,6 @@ export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
     'GeistMono-Light': require('../assets/fonts/GeistMono-Light.ttf'),
     'GeistMono-Regular': require('../assets/fonts/GeistMono-Regular.ttf'),
-    DMSans_400Regular,
-    DMSans_500Medium,
-    DMSans_600SemiBold,
   });
 
   useEffect(() => {
@@ -32,6 +25,7 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
+      <StatusBar style="dark" backgroundColor={TOKENS.eggshell} translucent={false} />
       <View style={{ flex: 1, backgroundColor: TOKENS.pageBg }}>
         <Slot />
       </View>

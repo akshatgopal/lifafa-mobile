@@ -22,21 +22,19 @@ const styles = StyleSheet.create({
   wrap: {
     flexDirection: 'row',
     alignItems: 'baseline',
-    paddingTop: 28,
+    paddingTop: 32,
     paddingBottom: 12,
     gap: 8,
   },
   label: {
-    fontFamily: FONTS.bodyMed,
-    fontSize: 11,
-    letterSpacing: 1.4,
-    color: TOKENS.dim,
-    textTransform: 'uppercase',
+    fontFamily: FONTS.body,
+    fontSize: 13,
+    letterSpacing: 0.7,
+    color: TOKENS.gravel,
   },
   count: {
     fontFamily: FONTS.mono,
-    fontSize: 11,
-    letterSpacing: 0.2,
-    color: TOKENS.dimmer,
+    fontSize: 13,
+    color: TOKENS.slate,
   },
 });

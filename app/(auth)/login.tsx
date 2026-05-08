@@ -1,7 +1,6 @@
 import React from 'react';
-import { View, Text, Image, StyleSheet } from 'react-native';
+import { View, Text, Image, StyleSheet, ScrollView } from 'react-native';
 import { useRouter } from 'expo-router';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Grain } from '../../src/components/ui/Grain';
 import { PillButton } from '../../src/components/ui/PillButton';
@@ -13,52 +12,27 @@ export default function LoginScreen() {
   const insets = useSafeAreaInsets();
 
   return (
-    <View style={StyleSheet.absoluteFill}>
-      <LinearGradient
-        colors={TOKENS.gradWarm as unknown as [string, string, ...string[]]}
-        locations={TOKENS.gradWarmLoc as unknown as [number, number, ...number[]]}
-        style={StyleSheet.absoluteFill}
-      />
-      <Grain opacity={0.05} />
+    <View style={[StyleSheet.absoluteFill, styles.canvas]}>
+      <Grain opacity={0.02} />
 
-      <View style={styles.glowTopRight} />
-      <View style={styles.glowMidLeft} />
-
-      {/* Hero image — upper 58% */}
+      {/* Hero image — upper register */}
       <View style={styles.heroContainer}>
         <Image
           source={require('../../assets/images/lifafa.png')}
           style={styles.heroImage}
           resizeMode="cover"
         />
-        <LinearGradient
-          colors={['transparent', 'rgba(107,111,230,0.5)', '#9B6FE0']}
-          locations={[0, 0.6, 1]}
-          style={styles.heroOverlay}
-          pointerEvents="none"
-        />
         <View style={[styles.logoStrip, { top: insets.top + 16 }]}>
-          {/* <View style={styles.logoMini}>
-            <Image
-              source={require('../../assets/images/lifafa-logo.png')}
-              style={styles.logoMiniImg}
-              resizeMode="cover"
-            />
-          </View> */}
           <Text style={styles.logoText}>lifafa.ai</Text>
         </View>
       </View>
 
-      {/* Bottom card */}
-      <LinearGradient
-        colors={TOKENS.gradLogin as unknown as [string, string, ...string[]]}
-        locations={TOKENS.gradLoginLoc as unknown as [number, number, ...number[]]}
-        style={styles.bottomCard}
-      >
-        <Grain opacity={0.05} />
-        <View style={styles.accentLine} />
-
-        <View style={styles.bottomContent}>
+      {/* Bottom content — eggshell ground, scrollable so small screens never clip */}
+      <View style={styles.bottom}>
+        <ScrollView
+          contentContainerStyle={styles.bottomScroll}
+          showsVerticalScrollIndicator={false}
+        >
           <Text style={styles.eyebrow}>Every gift. Remembered.</Text>
 
           <View style={styles.headlineBlock}>
@@ -68,144 +42,98 @@ export default function LoginScreen() {
           </View>
 
           <Text style={styles.sub}>
-            High-speed digital ledger for{'\n'}Indian weddings — secure &amp; private.
+            High-speed digital ledger for Indian weddings — secure & private.
           </Text>
-        </View>
+        </ScrollView>
 
         <View style={[styles.ctas, { paddingBottom: insets.bottom + 16 }]}>
           <PillButton
             label="Continue with Phone"
-            icon="📱"
             onPress={() => router.push('/(auth)/phone')}
           />
           <PillButton
             label="Sign In"
             variant="ghost"
             onPress={() => router.push('/(auth)/credentials')}
-            style={styles.secondaryBtn}
           />
           <Text style={styles.terms}>
-            By continuing, you agree to our Terms &amp; Privacy Policy
+            By continuing, you agree to our Terms & Privacy Policy
           </Text>
         </View>
-      </LinearGradient>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  canvas: {
+    backgroundColor: TOKENS.eggshell,
+  },
   heroContainer: {
-    flex: 1.4,
+    flex: 1,
+    // minHeight: 280,
     overflow: 'hidden',
-    zIndex: 2,
     position: 'relative',
+    borderBottomWidth: 1,
+    borderBottomColor: TOKENS.chalk,
   },
   heroImage: { width: '100%', height: '100%' },
-  heroOverlay: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    height: '50%',
-  },
   logoStrip: {
     position: 'absolute',
-    left: 20,
+    left: 24,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
     zIndex: 20,
   },
-  logoMini: {
-    width: 32,
-    height: 32,
-    borderRadius: 9,
-    overflow: 'hidden',
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.3)',
-  },
-  logoMiniImg: { width: '100%', height: '100%' },
   logoText: {
     fontFamily: FONTS.heading,
-    fontSize: 16,
-    color: '#fff',
-    letterSpacing: -0.32,
+    fontSize: 18,
+    color: TOKENS.eggshell,
+    letterSpacing: -0.36,
   },
-  bottomCard: {
+  bottom: {
     flex: 1,
-    zIndex: 3,
-    position: 'relative',
-    overflow: 'hidden',
+    backgroundColor: TOKENS.eggshell,
   },
-  accentLine: {
-    position: 'absolute',
-    top: 0,
-    alignSelf: 'center',
-    width: 60,
-    height: 2,
-    backgroundColor: 'rgba(255,255,255,0.3)',
-    borderRadius: 2,
-  },
-  bottomContent: {
-    flex: 1,
+  bottomScroll: {
     paddingHorizontal: 24,
     paddingTop: 24,
+    paddingBottom: 16,
     gap: 12,
-    zIndex: 2,
   },
   eyebrow: {
-    fontFamily: FONTS.mono,
-    fontSize: 11,
-    color: TOKENS.dim,
-    letterSpacing: 1.1,
-    textTransform: 'uppercase',
+    fontFamily: FONTS.body,
+    fontSize: 13,
+    color: TOKENS.gravel,
+    letterSpacing: 0.2,
   },
   headlineBlock: { gap: 0 },
   headline: {
     fontFamily: FONTS.heading,
-    fontSize: 26,
-    letterSpacing: -0.52,
-    lineHeight: 32,
-    color: TOKENS.white,
+    fontSize: 28,
+    letterSpacing: -0.56,
+    lineHeight: 34,
+    color: TOKENS.obsidian,
   },
   sub: {
     fontFamily: FONTS.body,
     fontSize: 14,
-    color: TOKENS.dim,
-    lineHeight: 22,
-    marginTop: 4,
+    color: TOKENS.gravel,
+    lineHeight: 20,
+    marginTop: 2,
   },
   ctas: {
     paddingHorizontal: 24,
+    paddingTop: 8,
     gap: 10,
-    zIndex: 2,
+    backgroundColor: TOKENS.eggshell,
   },
-  secondaryBtn: { height: 50 },
   terms: {
     textAlign: 'center',
     fontFamily: FONTS.body,
-    fontSize: 11,
-    color: TOKENS.dimmer,
-    marginTop: 2,
-  },
-  glowTopRight: {
-    position: 'absolute',
-    top: '-8%',
-    right: '-10%',
-    width: 220,
-    height: 220,
-    borderRadius: 110,
-    backgroundColor: 'rgba(212,168,232,0.4)',
-    zIndex: 1,
-  },
-  glowMidLeft: {
-    position: 'absolute',
-    top: '30%',
-    left: '-15%',
-    width: 180,
-    height: 180,
-    borderRadius: 90,
-    backgroundColor: 'rgba(90,80,220,0.3)',
-    zIndex: 1,
+    fontSize: 13,
+    color: TOKENS.slate,
+    marginTop: 4,
+    lineHeight: 20,
   },
 });

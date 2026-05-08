@@ -10,7 +10,7 @@ interface EnvelopeMarkProps {
 
 export function EnvelopeMark({
   size = 32,
-  color = '#FDFCFC',
+  color = '#000000',
   strokeWidth = 1.5,
   opacity = 1,
 }: EnvelopeMarkProps) {

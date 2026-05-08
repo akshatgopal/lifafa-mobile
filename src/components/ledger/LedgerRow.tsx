@@ -10,13 +10,6 @@ interface LedgerRowProps {
   entry: LedgerEntry;
 }
 
-const STATUS_COLORS: Record<LedgerEntry['status'], string | null> = {
-  COMPLETED: null,
-  PENDING: '#F1C68C',
-  PROCESSING: '#F1C68C',
-  FAILED: '#E8A0B0',
-};
-
 const STATUS_LABEL: Record<LedgerEntry['status'], string | null> = {
   COMPLETED: null,
   PENDING: 'processing…',
@@ -25,8 +18,9 @@ const STATUS_LABEL: Record<LedgerEntry['status'], string | null> = {
 };
 
 export function LedgerRow({ entry }: LedgerRowProps) {
-  const dot = STATUS_COLORS[entry.status];
   const statusSub = STATUS_LABEL[entry.status];
+  const isPending = entry.status === 'PENDING' || entry.status === 'PROCESSING';
+  const isFailed = entry.status === 'FAILED';
   const isMissingName = !entry.extracted_name;
   const showAmount = entry.amount > 0;
 
@@ -42,12 +36,13 @@ export function LedgerRow({ entry }: LedgerRowProps) {
           {entry.extracted_name ?? (entry.entry_type === 'ENVELOPE' ? 'Envelope' : 'Unknown')}
         </Text>
         <View style={styles.subRow}>
-          {dot ? <View style={[styles.statusDot, { backgroundColor: dot }]} /> : null}
+          {isFailed ? <View style={styles.statusDotFilled} /> : null}
+          {isPending ? <View style={styles.statusDotHollow} /> : null}
           <Text
             style={[
               styles.sub,
-              entry.status === 'FAILED' && styles.subFailed,
-              (entry.status === 'PENDING' || entry.status === 'PROCESSING') && styles.subPending,
+              isFailed && styles.subFailed,
+              isPending && styles.subPending,
               isMissingName && entry.status === 'COMPLETED' && styles.subMuted,
             ]}
             numberOfLines={1}
@@ -59,8 +54,8 @@ export function LedgerRow({ entry }: LedgerRowProps) {
       <Text
         style={[
           styles.amount,
-          (entry.status === 'PENDING' || entry.status === 'PROCESSING') && styles.amountPending,
-          entry.status === 'FAILED' && styles.amountFailed,
+          isPending && styles.amountPending,
+          isFailed && styles.amountFailed,
         ]}
         numberOfLines={1}
       >
@@ -86,59 +81,68 @@ const styles = StyleSheet.create({
     backgroundColor: TOKENS.glass,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: TOKENS.border,
-    paddingVertical: 12,
-    paddingHorizontal: 12,
+    borderColor: TOKENS.chalk,
+    paddingVertical: 14,
+    paddingHorizontal: 14,
     gap: 12,
     minHeight: 64,
   },
   center: {
     flex: 1,
-    gap: 3,
+    gap: 4,
     minWidth: 0,
   },
   name: {
     fontFamily: FONTS.bodySemi,
-    fontSize: 15,
+    fontSize: 16,
     letterSpacing: -0.2,
-    color: TOKENS.white,
+    color: TOKENS.obsidian,
   },
   subRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
   },
-  statusDot: {
+  statusDotFilled: {
     width: 6,
     height: 6,
     borderRadius: 3,
+    backgroundColor: TOKENS.obsidian,
+  },
+  statusDotHollow: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    borderWidth: 1,
+    borderColor: TOKENS.obsidian,
+    backgroundColor: 'transparent',
   },
   sub: {
     fontFamily: FONTS.body,
-    fontSize: 12,
-    color: TOKENS.dim,
+    fontSize: 13,
+    color: TOKENS.gravel,
     flexShrink: 1,
   },
   subPending: {
-    color: '#F1C68C',
+    color: TOKENS.gravel,
   },
   subFailed: {
-    color: '#E8A0B0',
+    color: TOKENS.obsidian,
+    fontFamily: FONTS.bodySemi,
   },
   subMuted: {
-    color: TOKENS.dimmer,
+    color: TOKENS.slate,
   },
   amount: {
     fontFamily: FONTS.mono,
     fontSize: 14,
-    letterSpacing: 0.2,
-    color: TOKENS.white,
+    color: TOKENS.obsidian,
     textAlign: 'right',
   },
   amountPending: {
-    color: TOKENS.dim,
+    color: TOKENS.slate,
   },
   amountFailed: {
-    color: TOKENS.dim,
+    color: TOKENS.slate,
   },
 });

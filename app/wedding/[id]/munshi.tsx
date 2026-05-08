@@ -8,7 +8,6 @@ import {
   Platform,
   StatusBar,
 } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useWeddingContext } from '../../../src/lib/weddingContext';
 import { useChat } from '../../../src/hooks/useChat';
@@ -19,7 +18,6 @@ import { SuggestedPrompts } from '../../../src/components/munshi/SuggestedPrompt
 import { ChatInput } from '../../../src/components/munshi/ChatInput';
 import {
   WEDDING_TAB_BAR_HEIGHT,
-  WEDDING_TAB_BAR_BOTTOM_GAP,
 } from '../../../src/components/wedding/WeddingTabBar';
 import { TOKENS, FONTS } from '../../../src/constants/tokens';
 
@@ -30,7 +28,7 @@ const SUGGESTED = [
   'Any pending envelopes?',
 ];
 
-const CHAT_INPUT_GAP_ABOVE_TAB_BAR = 12;
+const CHAT_INPUT_GAP_ABOVE_TAB_BAR = 28;
 const CHAT_INPUT_HEIGHT = 56;
 
 export default function MunshiTab() {
@@ -40,14 +38,16 @@ export default function MunshiTab() {
   const scrollRef = useRef<ScrollView>(null);
 
   const tabBarTotal =
-    Math.max(insets.bottom, 8) + WEDDING_TAB_BAR_BOTTOM_GAP + WEDDING_TAB_BAR_HEIGHT;
-  const inputBottomOffset = tabBarTotal + CHAT_INPUT_GAP_ABOVE_TAB_BAR;
-  const scrollBottomPadding = inputBottomOffset + CHAT_INPUT_HEIGHT + 12;
+    Math.max(insets.bottom, 8) + CHAT_INPUT_GAP_ABOVE_TAB_BAR;
+  console.log('tabBarTotal', tabBarTotal, { insets, topBarHeight });
+  // Dock sits flush against the tab bar (bottom = tabBarTotal) so the eggshell
+  // strip extends without gap. The padding inside controls visual breathing.
+  const inputBottomOffset = tabBarTotal;
+  const scrollBottomPadding = inputBottomOffset + CHAT_INPUT_HEIGHT + 28;
 
   const showSuggestions = messages.length === 0 && !sending;
 
   useEffect(() => {
-    // Scroll to bottom whenever messages or typing-dots change.
     const t = setTimeout(() => {
       scrollRef.current?.scrollToEnd({ animated: true });
     }, 50);
@@ -56,14 +56,8 @@ export default function MunshiTab() {
 
   return (
     <View style={StyleSheet.absoluteFill}>
-      <LinearGradient
-        colors={TOKENS.gradWarm as unknown as [string, string, ...string[]]}
-        locations={TOKENS.gradWarmLoc as unknown as [number, number, ...number[]]}
-        style={StyleSheet.absoluteFill}
-      />
-
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : (StatusBar.currentHeight ?? 0)}
         style={{ flex: 1 }}
       >
@@ -72,7 +66,7 @@ export default function MunshiTab() {
           contentContainerStyle={[
             styles.scroll,
             {
-              paddingTop: topBarHeight + 12,
+              paddingTop: topBarHeight + 16,
               paddingBottom: scrollBottomPadding,
             },
           ]}
@@ -80,7 +74,7 @@ export default function MunshiTab() {
           keyboardShouldPersistTaps="handled"
         >
           <View style={styles.intro}>
-            <MunshiAvatar size={160} />
+            <MunshiAvatar size={140} />
             <Text style={styles.introName}>Munshi</Text>
             <Text style={styles.introRole}>Your wedding ledger assistant</Text>
           </View>
@@ -89,7 +83,7 @@ export default function MunshiTab() {
             message={{
               id: 'greeting',
               role: 'bot',
-              text: `Hi! I'm Munshi 👋\nAsk me anything about gifts at ${name}.`,
+              text: `Hi! I'm Munshi.\nAsk me anything about gifts at ${name}.`,
               created_at: new Date().toISOString(),
             }}
           />
@@ -123,30 +117,37 @@ export default function MunshiTab() {
 
 const styles = StyleSheet.create({
   scroll: {
-    paddingHorizontal: 18,
-    gap: 10,
+    paddingHorizontal: 20,
+    gap: 12,
   },
   intro: {
     alignItems: 'center',
     gap: 6,
-    marginBottom: 18,
+    marginBottom: 20,
   },
   introName: {
     fontFamily: FONTS.heading,
-    fontSize: 22,
-    color: TOKENS.white,
-    letterSpacing: -0.44,
-    marginTop: 8,
+    fontSize: 28,
+    color: TOKENS.obsidian,
+    letterSpacing: -0.56,
+    lineHeight: 32,
+    marginTop: 12,
   },
   introRole: {
     fontFamily: FONTS.body,
-    fontSize: 13,
-    color: TOKENS.offWhite,
-    letterSpacing: 0.2,
+    fontSize: 14,
+    color: TOKENS.gravel,
+    lineHeight: 20,
   },
   inputDock: {
+    // backgroundColor: 'red', // for debugging
     position: 'absolute',
     left: 0,
     right: 0,
+    backgroundColor: TOKENS.eggshell,
+    borderTopWidth: 1,
+    borderTopColor: TOKENS.chalk,
+    paddingTop: 12,
+    paddingBottom: 14,
   },
 });

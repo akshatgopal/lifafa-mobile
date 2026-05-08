@@ -9,7 +9,6 @@ import {
   Platform,
 } from 'react-native';
 import { useRouter } from 'expo-router';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Grain } from '../../src/components/ui/Grain';
 import { GlassInput } from '../../src/components/ui/GlassInput';
@@ -46,30 +45,25 @@ export default function NewWeddingScreen() {
   };
 
   return (
-    <View style={StyleSheet.absoluteFill}>
-      <LinearGradient
-        colors={TOKENS.gradPrimary as unknown as [string, string, ...string[]]}
-        locations={TOKENS.gradPrimaryLoc as unknown as [number, number, ...number[]]}
-        style={StyleSheet.absoluteFill}
-      />
-      <Grain opacity={0.05} />
-      <View style={styles.glow} />
+    <View style={[StyleSheet.absoluteFill, styles.canvas]}>
+      <Grain opacity={0.02} />
 
       <TouchableOpacity
         onPress={() => router.back()}
         style={[styles.backBtn, { top: insets.top + 16 }]}
+        hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
       >
         <Text style={styles.backIcon}>‹</Text>
       </TouchableOpacity>
 
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={{ flex: 1 }}
       >
         <View
           style={[
             styles.content,
-            { paddingTop: insets.top + 72, paddingBottom: insets.bottom + 24 },
+            { paddingTop: insets.top + 80, paddingBottom: insets.bottom + 24 },
           ]}
         >
           <View style={styles.headBlock}>
@@ -108,7 +102,7 @@ export default function NewWeddingScreen() {
           </View>
 
           <PillButton
-            label={loading ? '' : 'Save Wedding →'}
+            label={loading ? '' : 'Save wedding'}
             onPress={handleSave}
             variant={isReady ? 'primary' : 'disabled'}
             loading={loading}
@@ -121,14 +115,8 @@ export default function NewWeddingScreen() {
 }
 
 const styles = StyleSheet.create({
-  glow: {
-    position: 'absolute',
-    top: '20%',
-    right: '-20%',
-    width: 280,
-    height: 280,
-    borderRadius: 140,
-    backgroundColor: 'rgba(212,168,232,0.3)',
+  canvas: {
+    backgroundColor: TOKENS.eggshell,
   },
   backBtn: {
     position: 'absolute',
@@ -136,53 +124,57 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: 'rgba(255,255,255,0.12)',
+    backgroundColor: TOKENS.glass,
     borderWidth: 1,
-    borderColor: TOKENS.border,
+    borderColor: TOKENS.chalk,
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 10,
   },
-  backIcon: { color: '#fff', fontSize: 22, lineHeight: 28 },
+  backIcon: {
+    color: TOKENS.obsidian,
+    fontSize: 22,
+    lineHeight: 28,
+  },
   content: {
     flex: 1,
-    paddingHorizontal: 28,
-    gap: 20,
+    paddingHorizontal: 24,
+    gap: 24,
     justifyContent: 'center',
   },
-  headBlock: { gap: 8, marginBottom: 8 },
+  headBlock: { gap: 10 },
   eyebrow: {
-    fontFamily: FONTS.mono,
-    fontSize: 11,
-    color: TOKENS.dim,
-    letterSpacing: 1.1,
+    fontFamily: FONTS.body,
+    fontSize: 13,
+    color: TOKENS.gravel,
+    letterSpacing: 0.7,
   },
   heading: {
     fontFamily: FONTS.heading,
-    fontSize: 28,
-    letterSpacing: -0.56,
-    lineHeight: 36,
-    color: TOKENS.white,
+    fontSize: 32,
+    letterSpacing: -0.64,
+    lineHeight: 38,
+    color: TOKENS.obsidian,
   },
   sub: {
     fontFamily: FONTS.body,
     fontSize: 14,
-    color: TOKENS.dim,
-    lineHeight: 22,
+    color: TOKENS.gravel,
+    lineHeight: 20,
   },
-  fieldGroup: { gap: 6 },
+  fieldGroup: { gap: 8 },
   label: {
-    fontFamily: FONTS.bodyMed,
-    fontSize: 12,
-    color: TOKENS.dim,
-    letterSpacing: 0.4,
-    textTransform: 'uppercase',
+    fontFamily: FONTS.body,
+    fontSize: 13,
+    color: TOKENS.gravel,
+    letterSpacing: 0.5,
   },
   errorHint: {
     fontFamily: FONTS.body,
-    fontSize: 12,
-    color: '#FFB6B6',
-    marginTop: 2,
+    fontSize: 13,
+    color: TOKENS.obsidian,
+    marginTop: 4,
+    textDecorationLine: 'underline',
   },
   cta: { marginTop: 8 },
 });

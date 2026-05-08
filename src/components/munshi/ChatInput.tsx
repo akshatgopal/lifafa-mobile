@@ -31,7 +31,7 @@ export function ChatInput({ onSend, disabled }: ChatInputProps) {
           value={value}
           onChangeText={setValue}
           placeholder="Ask Munshi anything…"
-          placeholderTextColor={TOKENS.dim}
+          placeholderTextColor={TOKENS.slate}
           style={styles.input}
           multiline
           maxLength={500}
@@ -54,10 +54,10 @@ export function ChatInput({ onSend, disabled }: ChatInputProps) {
         <Svg width={16} height={16} viewBox="0 0 16 16" fill="none">
           <Path
             d="M2 8 L14 2 L11 14 L7 9 Z"
-            stroke={ready ? TOKENS.ctaText : TOKENS.dim}
+            stroke={ready ? TOKENS.eggshell : TOKENS.slate}
             strokeWidth={1.6}
             strokeLinejoin="round"
-            fill={ready ? TOKENS.ctaText : 'none'}
+            fill={ready ? TOKENS.eggshell : 'none'}
           />
         </Svg>
       </TouchableOpacity>
@@ -73,40 +73,35 @@ const styles = StyleSheet.create({
   },
   field: {
     flex: 1,
-    backgroundColor: 'rgba(20, 16, 40, 0.695)',
+    backgroundColor: TOKENS.glass,
     borderWidth: 1,
-    borderColor: 'rgba(253,252,252,0.30)',
-    borderRadius: 26,
+    borderColor: TOKENS.chalk,
+    borderRadius: 0,
     paddingVertical: 4,
-    paddingHorizontal: 18,
+    paddingHorizontal: 16,
     minHeight: 48,
     maxHeight: 130,
     justifyContent: 'center',
   },
   input: {
     fontFamily: FONTS.body,
-    fontSize: 15,
-    lineHeight: 20,
-    color: TOKENS.white,
+    fontSize: 16,
+    lineHeight: 24,
+    color: TOKENS.obsidian,
     paddingVertical: 8,
     margin: 0,
   },
   sendBtn: {
     width: 48,
     height: 48,
-    borderRadius: 24,
-    backgroundColor: TOKENS.accent,
+    borderRadius: 9999,
+    backgroundColor: TOKENS.obsidian,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: 'rgba(212,204,240,1)',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.28,
-    shadowRadius: 8,
-    elevation: 3,
   },
   sendBtnDim: {
-    backgroundColor: 'rgba(212,204,240,0.30)',
-    shadowOpacity: 0,
-    elevation: 0,
+    backgroundColor: TOKENS.glass,
+    borderWidth: 1,
+    borderColor: TOKENS.chalk,
   },
 });
