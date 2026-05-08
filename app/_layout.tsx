@@ -4,6 +4,7 @@ import { Slot } from 'expo-router';
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { StatusBar } from 'expo-status-bar';
 import { TOKENS } from '../src/constants/tokens';
 
 SplashScreen.preventAutoHideAsync();
@@ -24,6 +25,7 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
+      <StatusBar style="dark" backgroundColor={TOKENS.eggshell} translucent={false} />
       <View style={{ flex: 1, backgroundColor: TOKENS.pageBg }}>
         <Slot />
       </View>

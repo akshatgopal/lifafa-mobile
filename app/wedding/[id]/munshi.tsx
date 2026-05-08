@@ -40,8 +40,10 @@ export default function MunshiTab() {
 
   const tabBarTotal =
     Math.max(insets.bottom, 8) + WEDDING_TAB_BAR_BOTTOM_GAP + WEDDING_TAB_BAR_HEIGHT;
-  const inputBottomOffset = tabBarTotal + CHAT_INPUT_GAP_ABOVE_TAB_BAR;
-  const scrollBottomPadding = inputBottomOffset + CHAT_INPUT_HEIGHT + 12;
+  // Dock sits flush against the tab bar (bottom = tabBarTotal) so the eggshell
+  // strip extends without gap. The padding inside controls visual breathing.
+  const inputBottomOffset = tabBarTotal;
+  const scrollBottomPadding = inputBottomOffset + CHAT_INPUT_HEIGHT + 28;
 
   const showSuggestions = messages.length === 0 && !sending;
 
@@ -55,7 +57,7 @@ export default function MunshiTab() {
   return (
     <View style={StyleSheet.absoluteFill}>
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : (StatusBar.currentHeight ?? 0)}
         style={{ flex: 1 }}
       >
@@ -145,6 +147,6 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: TOKENS.chalk,
     paddingTop: 12,
-    paddingBottom: 4,
+    paddingBottom: 14,
   },
 });

@@ -36,9 +36,9 @@ export function CyclingWord({ style }: CyclingWordProps) {
       style={[
         {
           fontFamily: FONTS.heading,
-          fontSize: 32,
-          letterSpacing: -0.64,
-          lineHeight: 38,
+          fontSize: 28,
+          letterSpacing: -0.56,
+          lineHeight: 34,
           color: TOKENS.gravel,
           fontStyle: 'italic',
           opacity,

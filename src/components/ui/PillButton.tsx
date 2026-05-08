@@ -86,15 +86,9 @@ const styles = StyleSheet.create({
   },
   primary: {
     backgroundColor: TOKENS.obsidian,
-    // Approximation of the ElevenLabs three-layer hairline shadow stack.
-    // RN supports a single shadow per view; this tuning sits at the visual
-    // midpoint of (0 0 0 1px / 0 1 2 / 0 2 4) so the pill reads as quietly
-    // anchored to the eggshell rather than floating.
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 4,
-    elevation: 2,
+    // No shadow vocabulary on Android RN: `elevation` paints a square halo
+    // that doesn't follow `borderRadius: 9999`. 20.5:1 ink-on-eggshell
+    // contrast carries hierarchy without depth.
   },
   ghost: {
     backgroundColor: TOKENS.glass,

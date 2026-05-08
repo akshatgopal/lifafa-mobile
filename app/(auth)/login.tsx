@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, Image, StyleSheet } from 'react-native';
+import { View, Text, Image, StyleSheet, ScrollView } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Grain } from '../../src/components/ui/Grain';
@@ -15,7 +15,7 @@ export default function LoginScreen() {
     <View style={[StyleSheet.absoluteFill, styles.canvas]}>
       <Grain opacity={0.02} />
 
-      {/* Hero image — upper half */}
+      {/* Hero image — upper register */}
       <View style={styles.heroContainer}>
         <Image
           source={require('../../assets/images/lifafa.png')}
@@ -27,9 +27,12 @@ export default function LoginScreen() {
         </View>
       </View>
 
-      {/* Bottom content — eggshell */}
+      {/* Bottom content — eggshell ground, scrollable so small screens never clip */}
       <View style={styles.bottom}>
-        <View style={styles.bottomContent}>
+        <ScrollView
+          contentContainerStyle={styles.bottomScroll}
+          showsVerticalScrollIndicator={false}
+        >
           <Text style={styles.eyebrow}>Every gift. Remembered.</Text>
 
           <View style={styles.headlineBlock}>
@@ -39,9 +42,9 @@ export default function LoginScreen() {
           </View>
 
           <Text style={styles.sub}>
-            High-speed digital ledger for{'\n'}Indian weddings — secure & private.
+            High-speed digital ledger for Indian weddings — secure & private.
           </Text>
-        </View>
+        </ScrollView>
 
         <View style={[styles.ctas, { paddingBottom: insets.bottom + 16 }]}>
           <PillButton
@@ -67,7 +70,8 @@ const styles = StyleSheet.create({
     backgroundColor: TOKENS.eggshell,
   },
   heroContainer: {
-    flex: 1.2,
+    flex: 1,
+    minHeight: 280,
     overflow: 'hidden',
     position: 'relative',
     borderBottomWidth: 1,
@@ -90,13 +94,12 @@ const styles = StyleSheet.create({
   bottom: {
     flex: 1,
     backgroundColor: TOKENS.eggshell,
-    position: 'relative',
   },
-  bottomContent: {
-    flex: 1,
+  bottomScroll: {
     paddingHorizontal: 24,
-    paddingTop: 32,
-    gap: 14,
+    paddingTop: 24,
+    paddingBottom: 16,
+    gap: 12,
   },
   eyebrow: {
     fontFamily: FONTS.body,
@@ -107,9 +110,9 @@ const styles = StyleSheet.create({
   headlineBlock: { gap: 0 },
   headline: {
     fontFamily: FONTS.heading,
-    fontSize: 32,
-    letterSpacing: -0.64,
-    lineHeight: 38,
+    fontSize: 28,
+    letterSpacing: -0.56,
+    lineHeight: 34,
     color: TOKENS.obsidian,
   },
   sub: {
@@ -117,11 +120,13 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: TOKENS.gravel,
     lineHeight: 20,
-    marginTop: 6,
+    marginTop: 2,
   },
   ctas: {
     paddingHorizontal: 24,
+    paddingTop: 8,
     gap: 10,
+    backgroundColor: TOKENS.eggshell,
   },
   terms: {
     textAlign: 'center',
@@ -129,6 +134,6 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: TOKENS.slate,
     marginTop: 4,
-    lineHeight: 22,
+    lineHeight: 20,
   },
 });
